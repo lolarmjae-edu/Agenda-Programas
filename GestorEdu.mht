@@ -1,0 +1,930 @@
+From: <Saved by Blink>
+Snapshot-Content-Location: https://marvelous-hamster-f981eb.netlify.app/
+Subject: GestorEdu
+Date: Wed, 24 Jun 2026 20:58:19 +0200
+MIME-Version: 1.0
+Content-Type: multipart/related;
+	type="text/html";
+	boundary="----MultipartBoundary--wk7HbFFvnKHqlgNN5w5nXLjhEMoN2RGu2ZZn3nOZTa----"
+
+
+------MultipartBoundary--wk7HbFFvnKHqlgNN5w5nXLjhEMoN2RGu2ZZn3nOZTa----
+Content-Type: text/html
+Content-ID: <frame-2AF92EC6BF4245E32CFF8A4F7C525C18@mhtml.blink>
+Content-Transfer-Encoding: binary
+Content-Location: https://marvelous-hamster-f981eb.netlify.app/
+
+<!DOCTYPE html><html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><link rel="stylesheet" type="text/css" href="cid:css-e043bee6-6176-4fb4-8934-7ff24a9eb9d8@mhtml.blink" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GestorEdu</title>
+
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">📚 GestorEdu</div>
+    <nav class="nav">
+      <button class="nav-btn">Panel</button>
+      <button class="nav-btn">Agenda</button>
+      <button class="nav-btn active">Calendario</button>
+      <button class="nav-btn">Reuniones</button>
+      <button class="nav-btn">Otros eventos</button>
+      <div style="position:relative" id="print-menu-wrapper">
+        <button class="nav-btn" style="color:#38bdf8">🖨️ Imprimir</button>
+        <div id="print-menu" style="display:none;position:absolute;top:100%;right:0;background:#fff;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.18);padding:6px;min-width:220px;z-index:60;margin-top:4px;">
+          <button style="display:block;width:100%;text-align:left;background:none;border:none;padding:10px 12px;border-radius:8px;font-size:13px;color:#1e293b;font-weight:600;">📋 Lista detallada por programa</button>
+          <button style="display:block;width:100%;text-align:left;background:none;border:none;padding:10px 12px;border-radius:8px;font-size:13px;color:#1e293b;font-weight:600;">🗓️ Cuadrante mensual</button>
+          <button style="display:block;width:100%;text-align:left;background:none;border:none;padding:10px 12px;border-radius:8px;font-size:13px;color:#1e293b;font-weight:600;">📆 Cuadrante semanal</button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<!-- PRINT-ONLY CONTENT -->
+<div class="print-only" id="print-content"></div>
+
+<!-- DASHBOARD -->
+<div id="page-dashboard" class="page">
+  <div class="container">
+    <div class="page-title">Mis Programas</div>
+    <div class="page-sub" id="page-sub-count">10 programas educativos anuales</div>
+    <button style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#0f172a;color:#34d399;border:none;border-radius:12px;padding:14px;font-weight:700;font-size:15px;margin-bottom:12px;">
+      📅 Exportar todo a Google Calendar
+    </button>
+    <div style="display:flex;gap:10px;margin-bottom:20px;">
+      <button style="display:flex;align-items:center;justify-content:center;gap:8px;flex:1;background:#fff;color:#0f172a;border:1.5px dashed #cbd5e1;border-radius:12px;padding:12px;font-weight:700;font-size:14px;">
+        ➕ Añadir programa
+      </button>
+      <button style="display:flex;align-items:center;justify-content:center;gap:8px;flex:1;background:#fff;color:#0f172a;border:1.5px dashed #cbd5e1;border-radius:12px;padding:12px;font-weight:700;font-size:14px;">
+        🗓️ Añadir evento
+      </button>
+    </div>
+    <div id="upcoming-strip"></div>
+    <div class="grid" id="programs-grid"><div class="prog-card">
+      <div class="card-header" style="background:#1a1a2e" id="card-hdr-1">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div style="flex:1;min-width:0">
+            <div class="card-name" style="color:#e94560">Programa 1</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px">0 colegios</div>
+          </div>
+          <button class="edit-btn">✏️ Editar</button>
+        </div>
+        <div class="no-schools">Sin colegios asignados</div>
+        <div class="card-dates">
+          <div><div class="card-date-label">Inicio</div><div class="card-date-val">—</div></div>
+          <div><div class="card-date-label">Fin</div><div class="card-date-val">—</div></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <span style="font-size:12px;color:#64748b">0 eventos</span>
+          <span style="font-size:12px;font-weight:700;color:#e94560">0 pendientes</span>
+        </div>
+        <div class="no-events">Sin eventos próximos</div>
+      </div>
+    </div><div class="prog-card">
+      <div class="card-header" style="background:#16213e" id="card-hdr-2">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div style="flex:1;min-width:0">
+            <div class="card-name" style="color:#0f9b8e">Programa 2</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px">0 colegios</div>
+          </div>
+          <button class="edit-btn">✏️ Editar</button>
+        </div>
+        <div class="no-schools">Sin colegios asignados</div>
+        <div class="card-dates">
+          <div><div class="card-date-label">Inicio</div><div class="card-date-val">—</div></div>
+          <div><div class="card-date-label">Fin</div><div class="card-date-val">—</div></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <span style="font-size:12px;color:#64748b">0 eventos</span>
+          <span style="font-size:12px;font-weight:700;color:#0f9b8e">0 pendientes</span>
+        </div>
+        <div class="no-events">Sin eventos próximos</div>
+      </div>
+    </div><div class="prog-card">
+      <div class="card-header" style="background:#0f3460" id="card-hdr-3">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div style="flex:1;min-width:0">
+            <div class="card-name" style="color:#f5a623">Programa 3</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px">0 colegios</div>
+          </div>
+          <button class="edit-btn">✏️ Editar</button>
+        </div>
+        <div class="no-schools">Sin colegios asignados</div>
+        <div class="card-dates">
+          <div><div class="card-date-label">Inicio</div><div class="card-date-val">—</div></div>
+          <div><div class="card-date-label">Fin</div><div class="card-date-val">—</div></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <span style="font-size:12px;color:#64748b">0 eventos</span>
+          <span style="font-size:12px;font-weight:700;color:#f5a623">0 pendientes</span>
+        </div>
+        <div class="no-events">Sin eventos próximos</div>
+      </div>
+    </div><div class="prog-card">
+      <div class="card-header" style="background:#1b1b2f" id="card-hdr-4">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div style="flex:1;min-width:0">
+            <div class="card-name" style="color:#a78bfa">Programa 4</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px">0 colegios</div>
+          </div>
+          <button class="edit-btn">✏️ Editar</button>
+        </div>
+        <div class="no-schools">Sin colegios asignados</div>
+        <div class="card-dates">
+          <div><div class="card-date-label">Inicio</div><div class="card-date-val">—</div></div>
+          <div><div class="card-date-label">Fin</div><div class="card-date-val">—</div></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <span style="font-size:12px;color:#64748b">0 eventos</span>
+          <span style="font-size:12px;font-weight:700;color:#a78bfa">0 pendientes</span>
+        </div>
+        <div class="no-events">Sin eventos próximos</div>
+      </div>
+    </div><div class="prog-card">
+      <div class="card-header" style="background:#162032" id="card-hdr-5">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div style="flex:1;min-width:0">
+            <div class="card-name" style="color:#34d399">Programa 5</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px">0 colegios</div>
+          </div>
+          <button class="edit-btn">✏️ Editar</button>
+        </div>
+        <div class="no-schools">Sin colegios asignados</div>
+        <div class="card-dates">
+          <div><div class="card-date-label">Inicio</div><div class="card-date-val">—</div></div>
+          <div><div class="card-date-label">Fin</div><div class="card-date-val">—</div></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <span style="font-size:12px;color:#64748b">0 eventos</span>
+          <span style="font-size:12px;font-weight:700;color:#34d399">0 pendientes</span>
+        </div>
+        <div class="no-events">Sin eventos próximos</div>
+      </div>
+    </div><div class="prog-card">
+      <div class="card-header" style="background:#2d1b3d" id="card-hdr-6">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div style="flex:1;min-width:0">
+            <div class="card-name" style="color:#f472b6">Programa 6</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px">0 colegios</div>
+          </div>
+          <button class="edit-btn">✏️ Editar</button>
+        </div>
+        <div class="no-schools">Sin colegios asignados</div>
+        <div class="card-dates">
+          <div><div class="card-date-label">Inicio</div><div class="card-date-val">—</div></div>
+          <div><div class="card-date-label">Fin</div><div class="card-date-val">—</div></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <span style="font-size:12px;color:#64748b">0 eventos</span>
+          <span style="font-size:12px;font-weight:700;color:#f472b6">0 pendientes</span>
+        </div>
+        <div class="no-events">Sin eventos próximos</div>
+      </div>
+    </div><div class="prog-card">
+      <div class="card-header" style="background:#1e2a1e" id="card-hdr-7">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div style="flex:1;min-width:0">
+            <div class="card-name" style="color:#84cc16">Programa 7</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px">0 colegios</div>
+          </div>
+          <button class="edit-btn">✏️ Editar</button>
+        </div>
+        <div class="no-schools">Sin colegios asignados</div>
+        <div class="card-dates">
+          <div><div class="card-date-label">Inicio</div><div class="card-date-val">—</div></div>
+          <div><div class="card-date-label">Fin</div><div class="card-date-val">—</div></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <span style="font-size:12px;color:#64748b">0 eventos</span>
+          <span style="font-size:12px;font-weight:700;color:#65a30d">0 pendientes</span>
+        </div>
+        <div class="no-events">Sin eventos próximos</div>
+      </div>
+    </div><div class="prog-card">
+      <div class="card-header" style="background:#2a1b14" id="card-hdr-8">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div style="flex:1;min-width:0">
+            <div class="card-name" style="color:#fb923c">Programa 8</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px">0 colegios</div>
+          </div>
+          <button class="edit-btn">✏️ Editar</button>
+        </div>
+        <div class="no-schools">Sin colegios asignados</div>
+        <div class="card-dates">
+          <div><div class="card-date-label">Inicio</div><div class="card-date-val">—</div></div>
+          <div><div class="card-date-label">Fin</div><div class="card-date-val">—</div></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <span style="font-size:12px;color:#64748b">0 eventos</span>
+          <span style="font-size:12px;font-weight:700;color:#ea580c">0 pendientes</span>
+        </div>
+        <div class="no-events">Sin eventos próximos</div>
+      </div>
+    </div><div class="prog-card">
+      <div class="card-header" style="background:#101828" id="card-hdr-9">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div style="flex:1;min-width:0">
+            <div class="card-name" style="color:#38bdf8">Programa 9</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px">0 colegios</div>
+          </div>
+          <button class="edit-btn">✏️ Editar</button>
+        </div>
+        <div class="no-schools">Sin colegios asignados</div>
+        <div class="card-dates">
+          <div><div class="card-date-label">Inicio</div><div class="card-date-val">—</div></div>
+          <div><div class="card-date-label">Fin</div><div class="card-date-val">—</div></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <span style="font-size:12px;color:#64748b">0 eventos</span>
+          <span style="font-size:12px;font-weight:700;color:#0284c7">0 pendientes</span>
+        </div>
+        <div class="no-events">Sin eventos próximos</div>
+      </div>
+    </div><div class="prog-card">
+      <div class="card-header" style="background:#241326" id="card-hdr-10">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div style="flex:1;min-width:0">
+            <div class="card-name" style="color:#d946ef">Programa 10</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px">0 colegios</div>
+          </div>
+          <button class="edit-btn">✏️ Editar</button>
+        </div>
+        <div class="no-schools">Sin colegios asignados</div>
+        <div class="card-dates">
+          <div><div class="card-date-label">Inicio</div><div class="card-date-val">—</div></div>
+          <div><div class="card-date-label">Fin</div><div class="card-date-val">—</div></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <span style="font-size:12px;color:#64748b">0 eventos</span>
+          <span style="font-size:12px;font-weight:700;color:#c026d3">0 pendientes</span>
+        </div>
+        <div class="no-events">Sin eventos próximos</div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<!-- PROGRAM DETAIL -->
+<div id="page-program" class="page">
+  <div class="container">
+    <div class="prog-header">
+      <button class="back-btn">← Volver</button>
+      <div>
+        <div id="detail-name" style="font-size:22px;font-weight:800;color:#0f172a;"></div>
+        <div id="detail-dates" style="font-size:13px;color:#64748b;"></div>
+      </div>
+    </div>
+    <!-- Schools management -->
+    <div class="schools-section" id="schools-section">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div class="schools-section-title" style="margin-bottom:0">🏫 Colegios participantes</div>
+      </div>
+      <div class="schools-list" id="schools-list"></div>
+      <div class="add-school-row">
+        <input class="add-school-input" id="new-school-input" placeholder="Nombre del colegio...">
+        <button class="add-school-btn" id="add-school-btn">+ Añadir</button>
+      </div>
+    </div>
+    <div class="stats-row" id="detail-stats"></div>
+    <div class="section-header">
+      <div class="section-title">Eventos</div>
+      <button id="add-event-btn" class="add-btn">+ Añadir evento</button>
+    </div>
+    <div id="events-list"></div>
+  </div>
+</div>
+
+<!-- AGENDA -->
+<div id="page-agenda" class="page">
+  <div class="container">
+    <div class="page-top">
+      <div>
+        <div class="page-title">Agenda global</div>
+        <div class="page-sub" style="margin-bottom:0">Todos los eventos de todos los programas</div>
+      </div>
+      <select class="agenda-filter" id="agenda-filter"><option value="all">Todos los programas</option><option value="1">Programa 1</option><option value="2">Programa 2</option><option value="3">Programa 3</option><option value="4">Programa 4</option><option value="5">Programa 5</option><option value="6">Programa 6</option><option value="7">Programa 7</option><option value="8">Programa 8</option><option value="9">Programa 9</option><option value="10">Programa 10</option><option value="other">📌 Solo eventos puntuales</option><option value="meetings">🤝 Solo reuniones</option></select>
+    </div>
+    <div id="agenda-content"><div class="agenda-section-title" style="margin-top:0">Próximos</div><div class="agenda-item">
+        <div class="color-bar" style="background:#94a3b8"></div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="font-weight:700;font-size:14px;color:#1e293b">Semana movilidad</span>
+            <span class="type-tag" style="background:#f1f5f9;color:#475569">Evento suelto</span>
+          </div>
+          <div style="font-size:12px;margin-top:2px;color:#475569;font-weight:600">📌 Evento puntual</div>
+        </div>
+        <div class="agenda-right">
+          <div style="font-size:13px;font-weight:600;color:#1e293b">16/09/2026</div>
+          <div style="margin-top:4px"><span class="badge badge-future">En 85d</span></div>
+        </div>
+      </div><div class="agenda-item">
+        <div class="color-bar" style="background:#94a3b8"></div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="font-weight:700;font-size:14px;color:#1e293b">Desfile escolar carnaval</span>
+            <span class="type-tag" style="background:#f1f5f9;color:#475569">Evento suelto</span>
+          </div>
+          <div style="font-size:12px;margin-top:2px;color:#475569;font-weight:600">📌 Evento puntual</div>
+        </div>
+        <div class="agenda-right">
+          <div style="font-size:13px;font-weight:600;color:#1e293b">05/02/2027</div>
+          <div style="margin-top:4px"><span class="badge badge-future">En 227d</span></div>
+        </div>
+      </div></div>
+  </div>
+</div>
+
+<!-- CALENDAR -->
+<div id="page-calendar" class="page active">
+  <div class="container">
+    <div class="page-top">
+      <div class="page-title">Calendario</div>
+      <div class="cal-nav">
+        <button class="cal-nav-btn">‹</button>
+        <div class="cal-month-label" id="cal-month-label">Junio 2026</div>
+        <button class="cal-nav-btn">›</button>
+      </div>
+    </div>
+    <div class="cal-legend" id="cal-legend"><div class="cal-legend-item"><div class="dot" style="background:#e94560"></div>Programa 1</div><div class="cal-legend-item"><div class="dot" style="background:#0f9b8e"></div>Programa 2</div><div class="cal-legend-item"><div class="dot" style="background:#f5a623"></div>Programa 3</div><div class="cal-legend-item"><div class="dot" style="background:#a78bfa"></div>Programa 4</div><div class="cal-legend-item"><div class="dot" style="background:#34d399"></div>Programa 5</div><div class="cal-legend-item"><div class="dot" style="background:#f472b6"></div>Programa 6</div><div class="cal-legend-item"><div class="dot" style="background:#84cc16"></div>Programa 7</div><div class="cal-legend-item"><div class="dot" style="background:#fb923c"></div>Programa 8</div><div class="cal-legend-item"><div class="dot" style="background:#38bdf8"></div>Programa 9</div><div class="cal-legend-item"><div class="dot" style="background:#d946ef"></div>Programa 10</div><div class="cal-legend-item"><div class="dot" style="background:#94a3b8"></div>Otros eventos</div><div class="cal-legend-item"><div class="dot" style="background:#0f172a"></div>Reuniones</div></div>
+    <div class="cal-grid-wrapper">
+      <div class="cal-weekdays">
+        <div class="cal-weekday">Dom</div><div class="cal-weekday">Lun</div>
+        <div class="cal-weekday">Mar</div><div class="cal-weekday">Mié</div>
+        <div class="cal-weekday">Jue</div><div class="cal-weekday">Vie</div>
+        <div class="cal-weekday">Sáb</div>
+      </div>
+      <div class="cal-days" id="cal-days"><div class="cal-day"></div><div class="cal-day">
+      <div class="cal-day-num ">1</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">2</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">3</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">4</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">5</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">6</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">7</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">8</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">9</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">10</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">11</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">12</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">13</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">14</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">15</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">16</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">17</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">18</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">19</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">20</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">21</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">22</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">23</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num today">24</div>
+      <div class="cal-event-chip" style="background:#e2e8f0;border-color:#0f172a" title="Reunión: Reunion de equipo">🤝 Reunion de equipo</div>
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">25</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">26</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">27</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">28</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">29</div>
+      
+      
+      
+    </div><div class="cal-day">
+      <div class="cal-day-num ">30</div>
+      
+      
+      
+    </div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MEETINGS -->
+<div id="page-meetings" class="page">
+  <div class="container">
+    <div class="page-top">
+      <div>
+        <div class="page-title">Reuniones de equipo</div>
+        <div class="page-sub" style="margin-bottom:0">Día, hora y motivo de cada reunión</div>
+      </div>
+      <button style="background:#0f172a;color:#fff;border:none;border-radius:8px;padding:9px 16px;font-weight:700;font-size:13px;">+ Nueva reunión</button>
+    </div>
+    <div id="meetings-content"></div>
+  </div>
+</div>
+
+<!-- ADD/EDIT MEETING MODAL -->
+<div class="modal-overlay" id="meeting-modal">
+  <div class="modal">
+    <div class="modal-title" id="meeting-modal-title">Nueva reunión</div>
+    <div class="field"><label>Motivo *</label><input id="mt-reason" placeholder="¿De qué trata la reunión?"></div>
+    <div class="field"><label>Fecha *</label><input type="date" id="mt-date"></div>
+    <div class="field"><label>Hora *</label><input type="time" id="mt-time"></div>
+    <div class="field"><label>Lugar / enlace (opcional)</label><input id="mt-location" placeholder="Sala, videollamada..."></div>
+    <div class="field"><label>Notas</label><textarea id="mt-notes" rows="2" placeholder="Asistentes, puntos a tratar..."></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-primary" style="background:#0f172a">Guardar</button>
+      <button class="btn-secondary">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- OTHER EVENTS -->
+<div id="page-otherEvents" class="page">
+  <div class="container">
+    <div class="page-top">
+      <div>
+        <div class="page-title">Otros eventos</div>
+        <div class="page-sub" style="margin-bottom:0">Fechas sueltas que no pertenecen a ningún programa</div>
+      </div>
+      <button style="background:#0f172a;color:#fff;border:none;border-radius:8px;padding:9px 16px;font-weight:700;font-size:13px;">+ Nuevo evento</button>
+    </div>
+    <div id="other-events-content"></div>
+  </div>
+</div>
+
+<!-- ADD/EDIT OTHER EVENT MODAL -->
+<div class="modal-overlay" id="other-event-modal">
+  <div class="modal">
+    <div class="modal-title" id="other-event-modal-title">Nuevo evento</div>
+    <div class="field"><label>Título *</label><input id="oe-title" placeholder="¿Qué es este evento?"></div>
+    <div class="field"><label>Fecha *</label><input type="date" id="oe-date"></div>
+    <div class="field"><label>Hora (opcional)</label><input type="time" id="oe-time"></div>
+    <div class="field"><label>Notas</label><textarea id="oe-notes" rows="2" placeholder="Información adicional..."></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-primary" style="background:#0f172a">Guardar</button>
+      <button class="btn-secondary">Cancelar</button>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay" id="event-modal">
+  <div class="modal">
+    <div class="modal-title" id="modal-title">Nuevo evento</div>
+    <div class="field" id="ev-program-field">
+      <label>Programa *</label>
+      <select id="ev-program"></select>
+    </div>
+    <div class="field"><label>Título *</label><input id="ev-title" placeholder="Nombre del evento"></div>
+    <div class="field"><label>Fecha *</label><input type="date" id="ev-date"></div>
+    <div class="field"><label>Hora (opcional)</label><input type="time" id="ev-time"></div>
+    <div class="field">
+      <label>Tipo</label>
+      <select id="ev-type">
+        <option>Reunión inicial</option><option>Entrega de material</option>
+        <option>Sesión formativa</option><option>Evaluación</option>
+        <option>Reunión de seguimiento</option><option>Evento especial</option>
+        <option>Fecha límite</option><option>Otro</option>
+      </select>
+    </div>
+    <div class="field" id="ev-school-field">
+      <label>Colegios implicados (opcional, elige los que correspondan)</label>
+      <div id="ev-school-checks" style="display:flex;flex-direction:column;gap:6px;max-height:140px;overflow-y:auto;border:1.5px solid #e2e8f0;border-radius:8px;padding:8px 10px;"></div>
+    </div>
+    <div class="field"><label>Notas</label><textarea id="ev-notes" rows="2" placeholder="Información adicional..."></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-primary" style="background:#0f172a">Guardar</button>
+      <button class="btn-secondary">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+
+
+
+</body></html>
+------MultipartBoundary--wk7HbFFvnKHqlgNN5w5nXLjhEMoN2RGu2ZZn3nOZTa----
+Content-Type: text/css
+Content-Transfer-Encoding: binary
+Content-Location: cid:css-e043bee6-6176-4fb4-8934-7ff24a9eb9d8@mhtml.blink
+
+@charset "utf-8";
+
+* { box-sizing: border-box; margin: 0px; padding: 0px; }
+
+body { font-family: "Segoe UI", system-ui, sans-serif; background: rgb(248, 250, 252); min-height: 100vh; }
+
+button { cursor: pointer; font-family: inherit; }
+
+input, select, textarea { font-family: inherit; }
+
+.header { background: rgb(15, 23, 42); color: rgb(255, 255, 255); padding: 0px 20px; position: sticky; top: 0px; z-index: 50; }
+
+.header-inner { max-width: 960px; margin: 0px auto; display: flex; align-items: center; justify-content: space-between; height: 52px; }
+
+.logo { font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+
+.nav { display: flex; gap: 4px; }
+
+.nav-btn { background: transparent; color: rgb(148, 163, 184); border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; border-radius: 8px; padding: 6px 12px; font-weight: 600; font-size: 13px; }
+
+.nav-btn.active { background: rgb(30, 41, 59); color: rgb(255, 255, 255); }
+
+.container { max-width: 960px; margin: 0px auto; padding: 24px 16px; }
+
+.page { display: none; }
+
+.page.active { display: block; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
+
+.prog-card { background: rgb(255, 255, 255); border: 1.5px solid rgb(226, 232, 240); border-radius: 16px; overflow: hidden; cursor: pointer; transition: box-shadow 0.15s; }
+
+.prog-card:hover { box-shadow: rgba(0, 0, 0, 0.09) 0px 4px 20px; }
+
+.card-header { padding: 18px 18px 14px; }
+
+.card-body { padding: 12px 18px 14px; }
+
+.card-name { font-weight: 800; font-size: 16px; }
+
+.card-dates { display: flex; gap: 16px; margin-top: 12px; }
+
+.card-date-label { font-size: 10px; font-weight: 600; opacity: 0.5; color: rgb(255, 255, 255); text-transform: uppercase; }
+
+.card-date-val { font-size: 12px; font-weight: 600; color: rgb(255, 255, 255); }
+
+.edit-btn { background: rgba(255, 255, 255, 0.15); border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; color: rgba(255, 255, 255, 0.8); border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 600; flex-shrink: 0; }
+
+.school-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+
+.school-chip { background: rgba(255, 255, 255, 0.15); color: rgb(255, 255, 255); border-radius: 20px; padding: 2px 9px; font-size: 11px; font-weight: 500; }
+
+.no-schools { font-size: 12px; color: rgba(255, 255, 255, 0.45); margin-top: 6px; }
+
+.next-event-box { border-radius: 8px; padding: 8px 10px; }
+
+.next-event-label { font-size: 11px; color: rgb(100, 116, 139); margin-bottom: 2px; }
+
+.next-event-title { font-size: 13px; font-weight: 600; color: rgb(30, 41, 59); }
+
+.no-events { font-size: 12px; color: rgb(148, 163, 184); text-align: center; padding: 6px 0px; }
+
+.badge { border-radius: 8px; padding: 2px 8px; font-size: 11px; font-weight: 700; }
+
+.badge-today { background: rgb(254, 249, 195); color: rgb(202, 138, 4); }
+
+.badge-urgent { background: rgb(255, 237, 213); color: rgb(234, 88, 12); }
+
+.badge-soon { background: rgb(219, 234, 254); color: rgb(37, 99, 235); }
+
+.badge-future { background: rgb(241, 245, 249); color: rgb(100, 116, 139); font-weight: 600; }
+
+.badge-past { background: rgb(254, 226, 226); color: rgb(220, 38, 38); }
+
+.badge-done { background: rgb(241, 245, 249); color: rgb(148, 163, 184); }
+
+.upcoming-strip { background: rgb(255, 255, 255); border: 1.5px solid rgb(226, 232, 240); border-radius: 14px; padding: 16px 18px; margin-bottom: 24px; }
+
+.strip-title { font-weight: 700; font-size: 12px; color: rgb(71, 85, 105); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.strip-item { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; flex-wrap: wrap; }
+
+.dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+.strip-name { font-size: 13px; color: rgb(30, 41, 59); flex: 1 1 0%; min-width: 120px; }
+
+.strip-date { font-size: 12px; color: rgb(148, 163, 184); }
+
+.back-btn { background: rgb(241, 245, 249); border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; border-radius: 8px; padding: 6px 14px; font-size: 13px; color: rgb(71, 85, 105); font-weight: 600; }
+
+.prog-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+
+.stat-pill { border-radius: 10px; padding: 10px 18px; min-width: 90px; }
+
+.stat-label { font-size: 10px; font-weight: 600; text-transform: uppercase; margin-bottom: 2px; }
+
+.stat-val { font-size: 16px; font-weight: 800; }
+
+.stats-row { display: flex; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+
+.section-title { font-size: 16px; font-weight: 700; color: rgb(15, 23, 42); }
+
+.add-btn { border: 1.5px solid; border-radius: 8px; padding: 7px 14px; font-weight: 700; font-size: 13px; }
+
+.schools-section { background: rgb(255, 255, 255); border: 1.5px solid rgb(226, 232, 240); border-radius: 14px; padding: 16px 18px; margin-bottom: 22px; }
+
+.schools-section-title { font-weight: 700; color: rgb(71, 85, 105); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.4px; font-size: 11px; }
+
+.schools-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+
+.school-tag { display: flex; align-items: center; gap: 6px; background: rgb(241, 245, 249); border: 1px solid rgb(226, 232, 240); border-radius: 20px; padding: 4px 12px; font-size: 13px; color: rgb(30, 41, 59); font-weight: 500; }
+
+.school-tag-del { background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; color: rgb(148, 163, 184); font-size: 14px; padding: 0px; line-height: 1; }
+
+.school-tag-del:hover { color: rgb(220, 38, 38); }
+
+.add-school-row { display: flex; gap: 8px; }
+
+.add-school-input { flex: 1 1 0%; border: 1.5px solid rgb(226, 232, 240); border-radius: 8px; padding: 7px 10px; font-size: 13px; color: rgb(30, 41, 59); outline: none; }
+
+.add-school-input:focus { border-color: rgb(148, 163, 184); }
+
+.add-school-btn { border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; border-radius: 8px; padding: 7px 14px; font-size: 13px; font-weight: 600; color: rgb(255, 255, 255); }
+
+.event-item { background: rgb(255, 255, 255); border: 1.5px solid rgb(226, 232, 240); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+
+.event-item.past { opacity: 0.6; }
+
+.event-top { display: flex; justify-content: space-between; align-items: flex-start; }
+
+.event-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1 1 0%; }
+
+.event-title { font-weight: 700; font-size: 14px; color: rgb(30, 41, 59); }
+
+.type-tag { border-radius: 6px; padding: 1px 8px; font-size: 11px; font-weight: 600; }
+
+.event-date { font-size: 12px; color: rgb(100, 116, 139); margin-top: 4px; }
+
+.event-school-tag { font-size: 11px; color: rgb(148, 163, 184); margin-top: 3px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+
+.event-school-chip { background: rgb(241, 245, 249); border-radius: 10px; padding: 1px 7px; }
+
+.event-notes { font-size: 12px; color: rgb(148, 163, 184); margin-top: 4px; }
+
+.event-actions { display: flex; gap: 6px; margin-left: 8px; }
+
+.icon-btn { border-radius: 6px; padding: 4px 8px; font-size: 12px; border: 1px solid; background: transparent; }
+
+.agenda-filter { border: 1.5px solid rgb(226, 232, 240); border-radius: 8px; padding: 7px 12px; font-size: 13px; background: rgb(255, 255, 255); color: rgb(30, 41, 59); }
+
+.agenda-section-title { font-weight: 700; font-size: 12px; color: rgb(71, 85, 105); margin-bottom: 10px; margin-top: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.agenda-item { background: rgb(255, 255, 255); border: 1.5px solid rgb(226, 232, 240); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; }
+
+.agenda-item.past { background: rgb(248, 250, 252); opacity: 0.65; }
+
+.color-bar { width: 4px; border-radius: 4px; flex-shrink: 0; align-self: stretch; min-height: 36px; }
+
+.agenda-right { text-align: right; flex-shrink: 0; }
+
+.cal-nav { display: flex; align-items: center; gap: 10px; }
+
+.cal-nav-btn { background: rgb(241, 245, 249); border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; border-radius: 8px; padding: 7px 14px; font-size: 16px; font-weight: 700; color: rgb(30, 41, 59); }
+
+.cal-month-label { font-weight: 700; font-size: 15px; min-width: 140px; text-align: center; }
+
+.cal-legend { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+
+.cal-legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: rgb(100, 116, 139); }
+
+.cal-grid-wrapper { background: rgb(255, 255, 255); border: 1.5px solid rgb(226, 232, 240); border-radius: 14px; overflow: hidden; }
+
+.cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); background: rgb(248, 250, 252); }
+
+.cal-weekday { text-align: center; padding: 10px 0px; font-size: 11px; font-weight: 700; color: rgb(100, 116, 139); text-transform: uppercase; }
+
+.cal-days { display: grid; grid-template-columns: repeat(7, 1fr); }
+
+.cal-day { border-top: 1px solid rgb(241, 245, 249); min-height: 68px; padding: 5px 4px; }
+
+.cal-day-num { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; margin-bottom: 3px; }
+
+.cal-day-num.today { background: rgb(15, 23, 42); color: rgb(255, 255, 255); font-weight: 800; }
+
+.cal-event-chip { border-left: 3px solid; border-radius: 3px; padding: 1px 4px; font-size: 10px; color: rgb(30, 41, 59); font-weight: 500; margin-bottom: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.cal-more { font-size: 9px; color: rgb(148, 163, 184); }
+
+.modal-overlay { display: none; position: fixed; inset: 0px; background: rgba(0, 0, 0, 0.5); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
+
+.modal-overlay.open { display: flex; }
+
+.modal { background: rgb(255, 255, 255); border-radius: 16px; padding: 22px; width: 100%; max-width: 390px; max-height: 90vh; overflow-y: auto; }
+
+.modal-title { font-size: 17px; font-weight: 800; color: rgb(15, 23, 42); margin-bottom: 16px; }
+
+.field { margin-bottom: 12px; }
+
+.field label { font-size: 12px; font-weight: 600; color: rgb(71, 85, 105); display: block; margin-bottom: 4px; }
+
+.field input, .field select, .field textarea { width: 100%; border: 1.5px solid rgb(226, 232, 240); border-radius: 8px; padding: 8px 10px; font-size: 14px; color: rgb(30, 41, 59); outline: none; }
+
+.field input:focus, .field select:focus, .field textarea:focus { border-color: rgb(148, 163, 184); }
+
+.modal-actions { display: flex; gap: 10px; margin-top: 16px; }
+
+.btn-primary { flex: 1 1 0%; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; border-radius: 8px; padding: 10px; font-weight: 700; font-size: 14px; color: rgb(255, 255, 255); }
+
+.btn-secondary { background: rgb(241, 245, 249); color: rgb(100, 116, 139); border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; border-radius: 8px; padding: 10px 16px; font-weight: 600; font-size: 14px; }
+
+.edit-field { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 6px; padding: 5px 8px; font-size: 13px; color: rgb(255, 255, 255); width: 100%; margin-bottom: 6px; }
+
+.edit-dates { display: flex; gap: 6px; }
+
+.edit-dates > div { flex: 1 1 0%; }
+
+.edit-date-label { color: rgba(255, 255, 255, 0.55); font-size: 10px; margin-bottom: 2px; }
+
+.save-edit-btn { width: 100%; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; border-radius: 6px; padding: 6px; font-weight: 700; font-size: 13px; margin-top: 6px; color: rgb(15, 23, 42); }
+
+.empty { text-align: center; padding: 50px 20px; color: rgb(148, 163, 184); }
+
+.empty-icon { font-size: 44px; margin-bottom: 10px; }
+
+.empty-title { font-weight: 600; color: rgb(100, 116, 139); font-size: 15px; }
+
+.empty-sub { font-size: 13px; margin-top: 4px; }
+
+.page-title { font-size: 24px; font-weight: 800; color: rgb(15, 23, 42); margin-bottom: 4px; }
+
+.page-sub { color: rgb(100, 116, 139); font-size: 13px; margin-bottom: 22px; }
+
+.page-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+
+.meeting-card { background: rgb(255, 255, 255); border: 1.5px solid rgb(226, 232, 240); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; display: flex; gap: 14px; align-items: stretch; }
+
+.meeting-card.past { opacity: 0.55; }
+
+.meeting-datebox { background: rgb(15, 23, 42); color: rgb(255, 255, 255); border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 64px; flex-shrink: 0; }
+
+.meeting-day { font-size: 20px; font-weight: 800; line-height: 1; }
+
+.meeting-month { font-size: 10px; text-transform: uppercase; opacity: 0.7; margin-top: 2px; }
+
+.meeting-time { font-size: 12px; font-weight: 700; color: rgb(56, 189, 248); margin-top: 4px; border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 4px; width: 100%; text-align: center; }
+
+.meeting-body { flex: 1 1 0%; min-width: 0px; }
+
+.meeting-reason { font-weight: 700; font-size: 14px; color: rgb(30, 41, 59); }
+
+.meeting-meta { font-size: 12px; color: rgb(100, 116, 139); margin-top: 3px; }
+
+.meeting-notes { font-size: 12px; color: rgb(148, 163, 184); margin-top: 4px; }
+
+.meeting-actions { display: flex; gap: 6px; align-items: flex-start; flex-shrink: 0; }
+
+@media (max-width: 480px) {
+  .grid { grid-template-columns: 1fr; }
+  .stats-row { flex-direction: column; }
+}
+
+@media print {
+  .header, .modal-overlay, #upcoming-strip, button { display: none !important; }
+  body { background: rgb(255, 255, 255); }
+  .print-only { display: block !important; }
+  .print-program { break-inside: avoid; margin-bottom: 22px; border-width: 1px 1px 1px 8px; border-style: solid; border-color: rgb(203, 213, 225) rgb(203, 213, 225) rgb(203, 213, 225) rgb(0, 0, 0); border-image: initial; border-radius: 6px; padding: 14px 16px; position: relative; print-color-adjust: exact; }
+  .print-program h2 { font-size: 16px; margin-bottom: 2px; display: flex; align-items: center; gap: 8px; }
+  .print-color-swatch { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid rgb(0, 0, 0); flex-shrink: 0; print-color-adjust: exact; }
+  .print-program .print-dates { font-size: 12px; color: rgb(71, 85, 105); margin-bottom: 8px; }
+  .print-program .print-schools { font-size: 12px; color: rgb(71, 85, 105); margin-bottom: 10px; }
+  .print-event-row { display: flex; justify-content: space-between; font-size: 12px; padding: 4px 0px; border-bottom: 1px solid rgb(241, 245, 249); }
+  .print-legend { font-size: 10px; color: rgb(71, 85, 105); font-weight: 700; margin-bottom: 2px; }
+  @page { size: landscape; margin: 10mm; }
+  .pm-wrapper { print-color-adjust: exact; }
+  .pm-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; font-size: 10px; color: rgb(71, 85, 105); }
+  .pm-legend-item { display: flex; align-items: center; gap: 4px; }
+  .pm-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; print-color-adjust: exact; }
+  .pm-grid { display: grid; grid-template-columns: repeat(7, 1fr); border: 1px solid rgb(203, 213, 225); }
+  .pm-weekday { text-align: center; font-size: 10px; font-weight: 700; color: rgb(71, 85, 105); background: rgb(241, 245, 249); padding: 4px 0px; border: 1px solid rgb(226, 232, 240); print-color-adjust: exact; }
+  .pm-cell { min-height: 80px; border: 1px solid rgb(226, 232, 240); padding: 3px 4px; break-inside: avoid; }
+  .pm-empty { background: rgb(250, 250, 250); print-color-adjust: exact; }
+  .pm-daynum { font-size: 11px; font-weight: 700; color: rgb(30, 41, 59); margin-bottom: 2px; }
+  .pm-item { font-size: 8.5px; color: rgb(30, 41, 59); border-left: 2.5px solid rgb(0, 0, 0); padding-left: 3px; margin-bottom: 1.5px; line-height: 1.25; print-color-adjust: exact; word-break: break-word; }
+  .pw-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .pw-cell { border: 1px solid rgb(203, 213, 225); border-radius: 6px; min-height: 200px; padding: 6px; break-inside: avoid; }
+  .pw-today { border: 2px solid rgb(15, 23, 42); print-color-adjust: exact; }
+  .pw-header { display: flex; flex-direction: column; border-bottom: 1px solid rgb(226, 232, 240); padding-bottom: 4px; margin-bottom: 6px; }
+  .pw-weekday { font-size: 11px; font-weight: 800; color: rgb(30, 41, 59); }
+  .pw-daynum { font-size: 10px; color: rgb(100, 116, 139); }
+  .pw-items { display: flex; flex-direction: column; gap: 4px; }
+  .pw-item { font-size: 9.5px; color: rgb(30, 41, 59); border-left: 3px solid rgb(0, 0, 0); padding-left: 4px; line-height: 1.3; print-color-adjust: exact; word-break: break-word; }
+  .pw-item-sub { font-size: 8px; color: rgb(148, 163, 184); }
+  .pw-empty-day { font-size: 10px; color: rgb(203, 213, 225); text-align: center; margin-top: 10px; }
+}
+
+.print-only { display: none; }
+------MultipartBoundary--wk7HbFFvnKHqlgNN5w5nXLjhEMoN2RGu2ZZn3nOZTa------
