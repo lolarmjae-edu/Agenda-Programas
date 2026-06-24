@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GestorEdu</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f8fafc; min-height: 100vh; }
+  button { cursor: pointer; font-family: inherit; }
+  input, select, textarea { font-family: inherit; }
+
+  .header { background: #0f172a; color: #fff; padding: 0 20px; position: sticky; top: 0; z-index: 50; }
+  .header-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 52px; }
+  .logo { font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .nav { display: flex; gap: 4px; }
+  .nav-btn { background: transparent; color: #94a3b8; border: none; border-radius: 8px; padding: 6px 12px; font-weight: 600; font-size: 13px; }
+  .nav-btn.active { background: #1e293b; color: #fff; }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+  .page { display: none; }
+  .page.active { display: block; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
+
+  .prog-card { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px; overflow: hidden; cursor: pointer; transition: box-shadow 0.15s; }
+  .prog-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.09); }
+  .card-header { padding: 18px 18px 14px; }
+  .card-body { padding: 12px 18px 14px; }
+  .card-name { font-weight: 800; font-size: 16px; }
+  .card-dates { display: flex; gap: 16px; margin-top: 12px; }
+  .card-date-label { font-size: 10px; font-weight: 600; opacity: 0.5; color: #fff; text-transform: uppercase; }
+  .card-date-val { font-size: 12px; font-weight: 600; color: #fff; }
+  .edit-btn { background: rgba(255,255,255,0.15); border: none; color: rgba(255,255,255,0.8); border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 600; flex-shrink:0; }
+  .school-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .school-chip { background: rgba(255,255,255,0.15); color: #fff; border-radius: 20px; padding: 2px 9px; font-size: 11px; font-weight: 500; }
+  .no-schools { font-size: 12px; color: rgba(255,255,255,0.45); margin-top:6px; }
+  .next-event-box { border-radius: 8px; padding: 8px 10px; }
+  .next-event-label { font-size: 11px; color: #64748b; margin-bottom: 2px; }
+  .next-event-title { font-size: 13px; font-weight: 600; color: #1e293b; }
+  .no-events { font-size: 12px; color: #94a3b8; text-align: center; padding: 6px 0; }
+
+  .badge { border-radius: 8px; padding: 2px 8px; font-size: 11px; font-weight: 700; }
+  .badge-today { background: #fef9c3; color: #ca8a04; }
+  .badge-urgent { background: #ffedd5; color: #ea580c; }
+  .badge-soon { background: #dbeafe; color: #2563eb; }
+  .badge-future { background: #f1f5f9; color: #64748b; font-weight: 600; }
+  .badge-past { background: #fee2e2; color: #dc2626; }
+  .badge-done { background: #f1f5f9; color: #94a3b8; }
+
+  .upcoming-strip { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 16px 18px; margin-bottom: 24px; }
+  .strip-title { font-weight: 700; font-size: 12px; color: #475569; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .strip-item { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; flex-wrap:wrap; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .strip-name { font-size: 13px; color: #1e293b; flex: 1; min-width: 120px; }
+  .strip-date { font-size: 12px; color: #94a3b8; }
+
+  /* Program detail */
+  .back-btn { background: #f1f5f9; border: none; border-radius: 8px; padding: 6px 14px; font-size: 13px; color: #475569; font-weight: 600; }
+  .prog-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .stat-pill { border-radius: 10px; padding: 10px 18px; min-width: 90px; }
+  .stat-label { font-size: 10px; font-weight: 600; text-transform: uppercase; margin-bottom: 2px; }
+  .stat-val { font-size: 16px; font-weight: 800; }
+  .stats-row { display: flex; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+  .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .section-title { font-size: 16px; font-weight: 700; color: #0f172a; }
+  .add-btn { border: 1.5px solid; border-radius: 8px; padding: 7px 14px; font-weight: 700; font-size: 13px; }
+
+  /* Schools section in detail */
+  .schools-section { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 16px 18px; margin-bottom: 22px; }
+  .schools-section-title { font-size: 13px; font-weight: 700; color: #475569; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.4px; font-size: 11px; }
+  .schools-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .school-tag { display: flex; align-items: center; gap: 6px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 20px; padding: 4px 12px; font-size: 13px; color: #1e293b; font-weight: 500; }
+  .school-tag-del { background: none; border: none; color: #94a3b8; font-size: 14px; padding: 0; line-height: 1; }
+  .school-tag-del:hover { color: #dc2626; }
+  .add-school-row { display: flex; gap: 8px; }
+  .add-school-input { flex: 1; border: 1.5px solid #e2e8f0; border-radius: 8px; padding: 7px 10px; font-size: 13px; color: #1e293b; outline: none; }
+  .add-school-input:focus { border-color: #94a3b8; }
+  .add-school-btn { border: none; border-radius: 8px; padding: 7px 14px; font-size: 13px; font-weight: 600; color: #fff; }
+
+  /* Event items */
+  .event-item { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+  .event-item.past { opacity: 0.6; }
+  .event-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .event-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1; }
+  .event-title { font-weight: 700; font-size: 14px; color: #1e293b; }
+  .type-tag { border-radius: 6px; padding: 1px 8px; font-size: 11px; font-weight: 600; }
+  .event-date { font-size: 12px; color: #64748b; margin-top: 4px; }
+  .event-school-tag { font-size: 11px; color: #94a3b8; margin-top: 3px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .event-school-chip { background: #f1f5f9; border-radius: 10px; padding: 1px 7px; }
+  .event-notes { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+  .event-actions { display: flex; gap: 6px; margin-left: 8px; }
+  .icon-btn { border-radius: 6px; padding: 4px 8px; font-size: 12px; border: 1px solid; background: transparent; }
+
+  /* Agenda */
+  .agenda-filter { border: 1.5px solid #e2e8f0; border-radius: 8px; padding: 7px 12px; font-size: 13px; background: #fff; color: #1e293b; }
+  .agenda-section-title { font-weight: 700; font-size: 12px; color: #475569; margin-bottom: 10px; margin-top: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .agenda-month-header { font-weight: 800; font-size: 13px; color: #0f172a; margin: 16px 0 8px; padding-bottom: 6px; border-bottom: 2px solid #e2e8f0; text-transform: capitalize; }
+  .agenda-item { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; }
+  .agenda-item.past { background: #f8fafc; opacity: 0.65; }
+  .color-bar { width: 4px; border-radius: 4px; flex-shrink: 0; align-self: stretch; min-height: 36px; }
+  .agenda-right { text-align: right; flex-shrink: 0; }
+
+  /* Calendar */
+  .cal-nav { display: flex; align-items: center; gap: 10px; }
+  .cal-nav-btn { background: #f1f5f9; border: none; border-radius: 8px; padding: 7px 14px; font-size: 16px; font-weight: 700; color: #1e293b; }
+  .cal-month-label { font-weight: 700; font-size: 15px; min-width: 140px; text-align: center; }
+  .cal-legend { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .cal-legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #64748b; }
+  .cal-grid-wrapper { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px; overflow: hidden; }
+  .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); background: #f8fafc; }
+  .cal-weekday { text-align: center; padding: 10px 0; font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .cal-day { border-top: 1px solid #f1f5f9; min-height: 68px; padding: 5px 4px; }
+  .cal-day-num { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; margin-bottom: 3px; }
+  .cal-day-num.today { background: #0f172a; color: #fff; font-weight: 800; }
+  .cal-event-chip { border-left: 3px solid; border-radius: 3px; padding: 1px 4px; font-size: 10px; color: #1e293b; font-weight: 500; margin-bottom: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cal-more { font-size: 9px; color: #94a3b8; }
+
+  /* Modal */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: #fff; border-radius: 16px; padding: 22px; width: 100%; max-width: 390px; max-height: 90vh; overflow-y: auto; }
+  .modal-title { font-size: 17px; font-weight: 800; color: #0f172a; margin-bottom: 16px; }
+  .field { margin-bottom: 12px; }
+  .field label { font-size: 12px; font-weight: 600; color: #475569; display: block; margin-bottom: 4px; }
+  .field input, .field select, .field textarea { width: 100%; border: 1.5px solid #e2e8f0; border-radius: 8px; padding: 8px 10px; font-size: 14px; color: #1e293b; outline: none; }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: #94a3b8; }
+  .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
+  .btn-primary { flex: 1; border: none; border-radius: 8px; padding: 10px; font-weight: 700; font-size: 14px; color: #fff; }
+  .btn-secondary { background: #f1f5f9; color: #64748b; border: none; border-radius: 8px; padding: 10px 16px; font-weight: 600; font-size: 14px; }
+
+  /* Edit program inline */
+  .edit-field { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); border-radius: 6px; padding: 5px 8px; font-size: 13px; color: #fff; width: 100%; margin-bottom: 6px; }
+  .edit-dates { display: flex; gap: 6px; }
+  .edit-dates > div { flex: 1; }
+  .edit-date-label { color: rgba(255,255,255,0.55); font-size: 10px; margin-bottom: 2px; }
+  .save-edit-btn { width: 100%; border: none; border-radius: 6px; padding: 6px; font-weight: 700; font-size: 13px; margin-top: 6px; color: #0f172a; }
+
+  .empty { text-align: center; padding: 50px 20px; color: #94a3b8; }
+  .empty-icon { font-size: 44px; margin-bottom: 10px; }
+  .empty-title { font-weight: 600; color: #64748b; font-size: 15px; }
+  .empty-sub { font-size: 13px; margin-top: 4px; }
+
+  .page-title { font-size: 24px; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+  .page-sub { color: #64748b; font-size: 13px; margin-bottom: 22px; }
+  .page-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+
+  /* Meetings */
+  .meeting-card { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; display: flex; gap: 14px; align-items: stretch; }
+  .meeting-card.past { opacity: 0.55; }
+  .meeting-datebox { background: #0f172a; color: #fff; border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 64px; flex-shrink: 0; }
+  .meeting-day { font-size: 20px; font-weight: 800; line-height: 1; }
+  .meeting-month { font-size: 10px; text-transform: uppercase; opacity: 0.7; margin-top: 2px; }
+  .meeting-time { font-size: 12px; font-weight: 700; color: #38bdf8; margin-top: 4px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 4px; width: 100%; text-align: center; }
+  .meeting-body { flex: 1; min-width: 0; }
+  .meeting-reason { font-weight: 700; font-size: 14px; color: #1e293b; }
+  .meeting-meta { font-size: 12px; color: #64748b; margin-top: 3px; }
+  .meeting-notes { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+  .meeting-actions { display: flex; gap: 6px; align-items: flex-start; flex-shrink: 0; }
+
+  @media (max-width: 480px) {
+    .grid { grid-template-columns: 1fr; }
+    .stats-row { flex-direction: column; }
+  }
+
+  /* Print styles */
+  @media print {
+    .header, .modal-overlay, #upcoming-strip, button { display: none !important; }
+    body { background: #fff; }
+    .print-only { display: block !important; }
+    .print-program { page-break-inside: avoid; margin-bottom: 22px; border: 1px solid #cbd5e1; border-left: 8px solid #000; border-radius: 6px; padding: 14px 16px; position: relative; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .print-program h2 { font-size: 16px; margin-bottom: 2px; display: flex; align-items: center; gap: 8px; }
+    .print-color-swatch { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #000; flex-shrink: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .print-program .print-dates { font-size: 12px; color: #475569; margin-bottom: 8px; }
+    .print-program .print-schools { font-size: 12px; color: #475569; margin-bottom: 10px; }
+    .print-event-row { display: flex; justify-content: space-between; font-size: 12px; padding: 4px 0; border-bottom: 1px solid #f1f5f9; }
+    .print-legend { font-size: 10px; color: #475569; font-weight: 700; margin-bottom: 2px; }
+
+    /* Month grid print */
+    @page { size: landscape; margin: 10mm; }
+    .pm-wrapper { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pm-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; font-size: 10px; color: #475569; }
+    .pm-legend-item { display: flex; align-items: center; gap: 4px; }
+    .pm-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pm-grid { display: grid; grid-template-columns: repeat(7, 1fr); border: 1px solid #cbd5e1; }
+    .pm-weekday { text-align: center; font-size: 10px; font-weight: 700; color: #475569; background: #f1f5f9; padding: 4px 0; border: 1px solid #e2e8f0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pm-cell { min-height: 80px; border: 1px solid #e2e8f0; padding: 3px 4px; page-break-inside: avoid; }
+    .pm-empty { background: #fafafa; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pm-daynum { font-size: 11px; font-weight: 700; color: #1e293b; margin-bottom: 2px; }
+    .pm-item { font-size: 8.5px; color: #1e293b; border-left: 2.5px solid #000; padding-left: 3px; margin-bottom: 1.5px; line-height: 1.25; -webkit-print-color-adjust: exact; print-color-adjust: exact; word-break: break-word; }
+
+    /* Week grid print */
+    .pw-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .pw-cell { border: 1px solid #cbd5e1; border-radius: 6px; min-height: 200px; padding: 6px; page-break-inside: avoid; }
+    .pw-today { border: 2px solid #0f172a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pw-header { display: flex; flex-direction: column; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; margin-bottom: 6px; }
+    .pw-weekday { font-size: 11px; font-weight: 800; color: #1e293b; }
+    .pw-daynum { font-size: 10px; color: #64748b; }
+    .pw-items { display: flex; flex-direction: column; gap: 4px; }
+    .pw-item { font-size: 9.5px; color: #1e293b; border-left: 3px solid #000; padding-left: 4px; line-height: 1.3; -webkit-print-color-adjust: exact; print-color-adjust: exact; word-break: break-word; }
+    .pw-item-sub { font-size: 8px; color: #94a3b8; }
+    .pw-empty-day { font-size: 10px; color: #cbd5e1; text-align: center; margin-top: 10px; }
+  }
+  .print-only { display: none; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">📚 GestorEdu</div>
+    <nav class="nav">
+      <button class="nav-btn active" onclick="showPage('dashboard')">Panel</button>
+      <button class="nav-btn" onclick="showPage('agenda')">Agenda</button>
+      <button class="nav-btn" onclick="showPage('calendar')">Calendario</button>
+      <button class="nav-btn" onclick="showPage('meetings')">Reuniones</button>
+      <button class="nav-btn" onclick="showPage('otherEvents')">Otros eventos</button>
+      <div style="position:relative" id="print-menu-wrapper">
+        <button class="nav-btn" onclick="togglePrintMenu()" style="color:#38bdf8">🖨️ Imprimir</button>
+        <div id="print-menu" style="display:none;position:absolute;top:100%;right:0;background:#fff;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.18);padding:6px;min-width:220px;z-index:60;margin-top:4px;">
+          <button onclick="printAll();closePrintMenu()" style="display:block;width:100%;text-align:left;background:none;border:none;padding:10px 12px;border-radius:8px;font-size:13px;color:#1e293b;font-weight:600;">📋 Lista detallada por programa</button>
+          <button onclick="printMonthGrid();closePrintMenu()" style="display:block;width:100%;text-align:left;background:none;border:none;padding:10px 12px;border-radius:8px;font-size:13px;color:#1e293b;font-weight:600;">🗓️ Cuadrante mensual</button>
+          <button onclick="printWeekGrid();closePrintMenu()" style="display:block;width:100%;text-align:left;background:none;border:none;padding:10px 12px;border-radius:8px;font-size:13px;color:#1e293b;font-weight:600;">📆 Cuadrante semanal</button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<!-- PRINT-ONLY CONTENT -->
+<div class="print-only" id="print-content"></div>
+
+<!-- DASHBOARD -->
+<div id="page-dashboard" class="page active">
+  <div class="container">
+    <div class="page-title">Mis Programas</div>
+    <div class="page-sub" id="page-sub-count">10 programas educativos anuales</div>
+    <button onclick="exportICS()" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#0f172a;color:#34d399;border:none;border-radius:12px;padding:14px;font-weight:700;font-size:15px;margin-bottom:12px;">
+      📅 Exportar todo a Google Calendar
+    </button>
+    <div style="display:flex;gap:10px;margin-bottom:20px;">
+      <button onclick="addProgram()" style="display:flex;align-items:center;justify-content:center;gap:8px;flex:1;background:#fff;color:#0f172a;border:1.5px dashed #cbd5e1;border-radius:12px;padding:12px;font-weight:700;font-size:14px;">
+        ➕ Añadir programa
+      </button>
+      <button onclick="openQuickAddEvent()" style="display:flex;align-items:center;justify-content:center;gap:8px;flex:1;background:#fff;color:#0f172a;border:1.5px dashed #cbd5e1;border-radius:12px;padding:12px;font-weight:700;font-size:14px;">
+        🗓️ Añadir evento
+      </button>
+    </div>
+    <div id="upcoming-strip"></div>
+    <div class="grid" id="programs-grid"></div>
+  </div>
+</div>
+
+<!-- PROGRAM DETAIL -->
+<div id="page-program" class="page">
+  <div class="container">
+    <div class="prog-header">
+      <button class="back-btn" onclick="showPage('dashboard')">← Volver</button>
+      <div>
+        <div id="detail-name" style="font-size:22px;font-weight:800;color:#0f172a;"></div>
+        <div id="detail-dates" style="font-size:13px;color:#64748b;"></div>
+      </div>
+    </div>
+    <!-- Schools management -->
+    <div class="schools-section" id="schools-section">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div class="schools-section-title" style="margin-bottom:0">🏫 Colegios participantes</div>
+      </div>
+      <div class="schools-list" id="schools-list"></div>
+      <div class="add-school-row">
+        <input class="add-school-input" id="new-school-input" placeholder="Nombre del colegio..." onkeydown="if(event.key==='Enter')addSchool()">
+        <button class="add-school-btn" id="add-school-btn" onclick="addSchool()">+ Añadir</button>
+      </div>
+    </div>
+    <div class="stats-row" id="detail-stats"></div>
+    <div class="section-header">
+      <div class="section-title">Eventos</div>
+      <button id="add-event-btn" class="add-btn" onclick="openAddEvent()">+ Añadir evento</button>
+    </div>
+    <div id="events-list"></div>
+  </div>
+</div>
+
+<!-- AGENDA -->
+<div id="page-agenda" class="page">
+  <div class="container">
+    <div class="page-top">
+      <div>
+        <div class="page-title">Agenda global</div>
+        <div class="page-sub" style="margin-bottom:0">Todos los eventos de todos los programas</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <select class="agenda-filter" id="agenda-group-mode" onchange="renderAgenda()">
+          <option value="month">Agrupar por mes</option>
+          <option value="week">Agrupar por semana</option>
+        </select>
+        <select class="agenda-filter" id="agenda-filter" onchange="renderAgenda()">
+          <option value="all">Todos los programas</option>
+        </select>
+      </div>
+    </div>
+    <div id="agenda-content"></div>
+  </div>
+</div>
+
+<!-- CALENDAR -->
+<div id="page-calendar" class="page">
+  <div class="container">
+    <div class="page-top">
+      <div class="page-title">Calendario</div>
+      <div class="cal-nav">
+        <button class="cal-nav-btn" onclick="changeMonth(-1)">‹</button>
+        <div class="cal-month-label" id="cal-month-label"></div>
+        <button class="cal-nav-btn" onclick="changeMonth(1)">›</button>
+      </div>
+    </div>
+    <div class="cal-legend" id="cal-legend"></div>
+    <div class="cal-grid-wrapper">
+      <div class="cal-weekdays">
+        <div class="cal-weekday">Dom</div><div class="cal-weekday">Lun</div>
+        <div class="cal-weekday">Mar</div><div class="cal-weekday">Mié</div>
+        <div class="cal-weekday">Jue</div><div class="cal-weekday">Vie</div>
+        <div class="cal-weekday">Sáb</div>
+      </div>
+      <div class="cal-days" id="cal-days"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MEETINGS -->
+<div id="page-meetings" class="page">
+  <div class="container">
+    <div class="page-top">
+      <div>
+        <div class="page-title">Reuniones de equipo</div>
+        <div class="page-sub" style="margin-bottom:0">Día, hora y motivo de cada reunión</div>
+      </div>
+      <button onclick="openAddMeeting()" style="background:#0f172a;color:#fff;border:none;border-radius:8px;padding:9px 16px;font-weight:700;font-size:13px;">+ Nueva reunión</button>
+    </div>
+    <div id="meetings-content"></div>
+  </div>
+</div>
+
+<!-- ADD/EDIT MEETING MODAL -->
+<div class="modal-overlay" id="meeting-modal">
+  <div class="modal">
+    <div class="modal-title" id="meeting-modal-title">Nueva reunión</div>
+    <div class="field"><label>Motivo *</label><input id="mt-reason" placeholder="¿De qué trata la reunión?"></div>
+    <div class="field"><label>Fecha *</label><input type="date" id="mt-date"></div>
+    <div class="field"><label>Hora *</label><input type="time" id="mt-time"></div>
+    <div class="field"><label>Lugar / enlace (opcional)</label><input id="mt-location" placeholder="Sala, videollamada..."></div>
+    <div class="field"><label>Notas</label><textarea id="mt-notes" rows="2" placeholder="Asistentes, puntos a tratar..."></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-primary" style="background:#0f172a" onclick="saveMeeting()">Guardar</button>
+      <button class="btn-secondary" onclick="closeMeetingModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- OTHER EVENTS -->
+<div id="page-otherEvents" class="page">
+  <div class="container">
+    <div class="page-top">
+      <div>
+        <div class="page-title">Otros eventos</div>
+        <div class="page-sub" style="margin-bottom:0">Fechas sueltas que no pertenecen a ningún programa</div>
+      </div>
+      <button onclick="openAddOtherEvent()" style="background:#0f172a;color:#fff;border:none;border-radius:8px;padding:9px 16px;font-weight:700;font-size:13px;">+ Nuevo evento</button>
+    </div>
+    <div id="other-events-content"></div>
+  </div>
+</div>
+
+<!-- ADD/EDIT OTHER EVENT MODAL -->
+<div class="modal-overlay" id="other-event-modal">
+  <div class="modal">
+    <div class="modal-title" id="other-event-modal-title">Nuevo evento</div>
+    <div class="field"><label>Título *</label><input id="oe-title" placeholder="¿Qué es este evento?"></div>
+    <div class="field"><label>Fecha *</label><input type="date" id="oe-date"></div>
+    <div class="field"><label>Hora (opcional)</label><input type="time" id="oe-time"></div>
+    <div class="field"><label>Notas</label><textarea id="oe-notes" rows="2" placeholder="Información adicional..."></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-primary" style="background:#0f172a" onclick="saveOtherEvent()">Guardar</button>
+      <button class="btn-secondary" onclick="closeOtherEventModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay" id="event-modal">
+  <div class="modal">
+    <div class="modal-title" id="modal-title">Nuevo evento</div>
+    <div class="field" id="ev-program-field">
+      <label>Programa *</label>
+      <select id="ev-program"></select>
+    </div>
+    <div class="field"><label>Título *</label><input id="ev-title" placeholder="Nombre del evento"></div>
+    <div class="field"><label>Fecha *</label><input type="date" id="ev-date"></div>
+    <div class="field"><label>Hora (opcional)</label><input type="time" id="ev-time"></div>
+    <div class="field">
+      <label>Tipo</label>
+      <select id="ev-type">
+        <option>Reunión inicial</option><option>Entrega de material</option>
+        <option>Sesión formativa</option><option>Evaluación</option>
+        <option>Reunión de seguimiento</option><option>Evento especial</option>
+        <option>Fecha límite</option><option>Otro</option>
+      </select>
+    </div>
+    <div class="field" id="ev-school-field">
+      <label>Colegios implicados (opcional, elige los que correspondan)</label>
+      <div id="ev-school-checks" style="display:flex;flex-direction:column;gap:6px;max-height:140px;overflow-y:auto;border:1.5px solid #e2e8f0;border-radius:8px;padding:8px 10px;"></div>
+    </div>
+    <div class="field"><label>Notas</label><textarea id="ev-notes" rows="2" placeholder="Información adicional..."></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="saveEvent()" style="background:#0f172a">Guardar</button>
+      <button class="btn-secondary" onclick="closeModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const COLORS = [
+  { bg:"#1a1a2e", accent:"#e94560", light:"#ffeef1", text:"#e94560" },
+  { bg:"#16213e", accent:"#0f9b8e", light:"#e6faf9", text:"#0f9b8e" },
+  { bg:"#0f3460", accent:"#f5a623", light:"#fff8e6", text:"#f5a623" },
+  { bg:"#1b1b2f", accent:"#a78bfa", light:"#f3f0ff", text:"#a78bfa" },
+  { bg:"#162032", accent:"#34d399", light:"#ecfdf5", text:"#34d399" },
+  { bg:"#2d1b3d", accent:"#f472b6", light:"#fff0f7", text:"#f472b6" },
+  { bg:"#1e2a1e", accent:"#84cc16", light:"#f3fce8", text:"#65a30d" },
+  { bg:"#2a1b14", accent:"#fb923c", light:"#fff4e6", text:"#ea580c" },
+  { bg:"#101828", accent:"#38bdf8", light:"#e6f6fe", text:"#0284c7" },
+  { bg:"#241326", accent:"#d946ef", light:"#fdeefe", text:"#c026d3" },
+  { bg:"#1c1f0f", accent:"#facc15", light:"#fefce8", text:"#ca8a04" },
+  { bg:"#191c24", accent:"#94a3b8", light:"#f1f5f9", text:"#475569" },
+];
+const MONTHS = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+
+let programs = [];
+let meetings = [];
+let otherEvents = [];
+let currentProg = null;
+let editingEventId = null;
+let editingMeetingId = null;
+let editingOtherEventId = null;
+let calYear, calMonth, modalMode = 'add', meetingModalMode = 'add', otherEventModalMode = 'add';
+
+function save() { localStorage.setItem('gestoredu_v5', JSON.stringify(programs)); }
+function saveMeetings() { localStorage.setItem('gestoredu_meetings_v1', JSON.stringify(meetings)); }
+function saveOtherEvents() { localStorage.setItem('gestoredu_other_events_v1', JSON.stringify(otherEvents)); }
+function load() {
+  const d = localStorage.getItem('gestoredu_v5');
+  if (d) { programs = JSON.parse(d); }
+  else {
+    programs = Array.from({length:10}, (_,i) => ({
+      id: i+1, name:`Programa ${i+1}`, schools:[], startDate:'', endDate:'', colorIdx:i, events:[]
+    }));
+    save();
+  }
+  // migrate old data that had single 'school' field
+  programs.forEach(p => {
+    if (!p.schools) p.schools = p.school ? [p.school] : [];
+    delete p.school;
+  });
+  const md = localStorage.getItem('gestoredu_meetings_v1');
+  meetings = md ? JSON.parse(md) : [];
+  const od = localStorage.getItem('gestoredu_other_events_v1');
+  otherEvents = od ? JSON.parse(od) : [];
+}
+
+function today() {
+  const n = new Date();
+  return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
+}
+function fmtDate(s) { if (!s) return '—'; const [y,m,d]=s.split('-'); return `${d}/${m}/${y}`; }
+function daysUntil(s) {
+  if (!s) return null;
+  const t = new Date(); t.setHours(0,0,0,0);
+  const [y,m,d] = s.split('-').map(Number);
+  const target = new Date(y, m-1, d); // parsed as local time, not UTC
+  target.setHours(0,0,0,0);
+  return Math.round((target-t)/86400000);
+}
+function badgeHtml(days) {
+  if (days===null) return '';
+  if (days<0) return '<span class="badge badge-past">Vencido</span>';
+  if (days===0) return '<span class="badge badge-today">Hoy</span>';
+  if (days<=7) return `<span class="badge badge-urgent">En ${days}d</span>`;
+  if (days<=30) return `<span class="badge badge-soon">En ${days}d</span>`;
+  return `<span class="badge badge-future">En ${days}d</span>`;
+}
+function allEventsSorted() {
+  const evs = [];
+  programs.forEach(p => (p.events||[]).forEach(e =>
+    evs.push({...e, programId:p.id, programName:p.name, schools:p.schools, colorIdx:p.colorIdx})
+  ));
+  return evs.sort((a,b) => a.date.localeCompare(b.date));
+}
+function allEventsWithOther() {
+  const evs = allEventsSorted();
+  otherEvents.forEach(oe => evs.push({...oe, programId:null, programName:'Otro evento', colorIdx:-1, type:'Evento suelto'}));
+  return evs.sort((a,b) => a.date.localeCompare(b.date));
+}
+
+function showPage(name, progId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  const navMap = {dashboard:0,agenda:1,calendar:2,meetings:3,otherEvents:4};
+  if (navMap[name]!==undefined) document.querySelectorAll('.nav-btn')[navMap[name]].classList.add('active');
+  if (name==='dashboard') renderDashboard();
+  if (name==='program' && progId) { currentProg=progId; renderProgramDetail(); }
+  if (name==='agenda') renderAgenda();
+  if (name==='calendar') renderCalendar();
+  if (name==='meetings') renderMeetings();
+  if (name==='otherEvents') renderOtherEvents();
+}
+
+// --- DASHBOARD ---
+function renderDashboard() {
+  const todayStr = today();
+  const allEvs = allEventsSorted().filter(e => e.date >= todayStr).slice(0,7);
+  document.getElementById('page-sub-count').textContent = `${programs.length} programa${programs.length!==1?'s':''} educativo${programs.length!==1?'s':''} anual${programs.length!==1?'es':''}`;
+  const strip = document.getElementById('upcoming-strip');
+  if (allEvs.length>0) {
+    strip.innerHTML = `<div class="upcoming-strip">
+      <div class="strip-title">⚡ Próximos eventos</div>
+      ${allEvs.map(ev => {
+        const c=COLORS[ev.colorIdx];
+        const schoolLabel = ev.school ? ` · ${ev.school}` : '';
+        return `<div class="strip-item">
+          <div class="dot" style="background:${c.accent}"></div>
+          <div class="strip-name"><b>${ev.programName}</b>${schoolLabel} · ${ev.title}</div>
+          <div class="strip-date">${fmtDate(ev.date)}</div>
+          ${badgeHtml(daysUntil(ev.date))}
+        </div>`;
+      }).join('')}
+    </div>`;
+  } else strip.innerHTML='';
+
+  document.getElementById('programs-grid').innerHTML = programs.map(p => {
+    const c=COLORS[p.colorIdx];
+    const nextEvs=(p.events||[]).filter(e=>e.date>=todayStr).sort((a,b)=>a.date.localeCompare(b.date));
+    const total=(p.events||[]).length;
+    const schoolCount=(p.schools||[]).length;
+    return `<div class="prog-card" onclick="showPage('program',${p.id})">
+      <div class="card-header" style="background:${c.bg}" id="card-hdr-${p.id}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div style="flex:1;min-width:0">
+            <div class="card-name" style="color:${c.accent}">${p.name}</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px">${schoolCount} colegio${schoolCount!==1?'s':''}</div>
+          </div>
+          <button class="edit-btn" onclick="event.stopPropagation();openEditCard(${p.id})">✏️ Editar</button>
+        </div>
+        ${(p.schools||[]).length>0
+          ? `<div class="school-chips">${p.schools.map(s=>`<span class="school-chip">${s}</span>`).join('')}</div>`
+          : `<div class="no-schools">Sin colegios asignados</div>`}
+        <div class="card-dates">
+          <div><div class="card-date-label">Inicio</div><div class="card-date-val">${fmtDate(p.startDate)}</div></div>
+          <div><div class="card-date-label">Fin</div><div class="card-date-val">${fmtDate(p.endDate)}</div></div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <span style="font-size:12px;color:#64748b">${total} evento${total!==1?'s':''}</span>
+          <span style="font-size:12px;font-weight:700;color:${c.text}">${nextEvs.length} pendientes</span>
+        </div>
+        ${nextEvs[0]?`<div class="next-event-box" style="background:${c.light}">
+          <div class="next-event-label">Próximo${nextEvs[0].school?' · '+nextEvs[0].school:''}</div>
+          <div class="next-event-title">${nextEvs[0].title}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+            <span style="font-size:11px;color:#64748b">${fmtDate(nextEvs[0].date)}</span>
+            ${badgeHtml(daysUntil(nextEvs[0].date))}
+          </div>
+        </div>`:`<div class="no-events">Sin eventos próximos</div>`}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openEditCard(id) {
+  const p=programs.find(x=>x.id===id); const c=COLORS[p.colorIdx];
+  document.getElementById('card-hdr-'+id).innerHTML=`
+    <div onclick="event.stopPropagation()">
+    <input class="edit-field" value="${p.name}" id="ef-name-${id}" placeholder="Nombre del programa" style="font-weight:700;font-size:14px">
+    <div class="edit-dates">
+      <div><div class="edit-date-label">INICIO</div><input type="date" class="edit-field" value="${p.startDate}" id="ef-start-${id}"></div>
+      <div><div class="edit-date-label">FIN</div><input type="date" class="edit-field" value="${p.endDate}" id="ef-end-${id}"></div>
+    </div>
+    <div class="edit-date-label" style="margin-top:4px">COLOR</div>
+    <div id="color-picker-${id}" style="display:flex;gap:5px;flex-wrap:wrap;margin:4px 0 2px">
+      ${COLORS.map((col,idx)=>`<button onclick="event.stopPropagation();selectColor(${id},${idx})" style="width:22px;height:22px;border-radius:50%;background:${col.accent};border:2px solid ${idx===p.colorIdx?'#fff':'transparent'};box-shadow:${idx===p.colorIdx?'0 0 0 2px '+col.accent:'none'};cursor:pointer;padding:0"></button>`).join('')}
+    </div>
+    <button class="save-edit-btn" style="background:${c.accent}" onclick="saveEditCard(${id})">Guardar</button>
+    <button onclick="deleteProgram(${id})" style="width:100%;background:rgba(220,38,38,0.15);color:#fca5a5;border:none;border-radius:6px;padding:6px;font-weight:600;font-size:12px;margin-top:6px;">🗑️ Eliminar programa</button>
+    </div>
+  `;
+}
+function selectColor(id, idx) {
+  const p=programs.find(x=>x.id===id);
+  p.colorIdx = idx;
+  save();
+  document.getElementById('card-hdr-'+id).style.background = COLORS[idx].bg;
+  openEditCard(id); // re-render picker with new selection highlighted
+}
+function saveEditCard(id) {
+  const p=programs.find(x=>x.id===id);
+  p.name=document.getElementById('ef-name-'+id).value;
+  p.startDate=document.getElementById('ef-start-'+id).value;
+  p.endDate=document.getElementById('ef-end-'+id).value;
+  save(); renderDashboard();
+}
+
+function addProgram() {
+  const usedColors = programs.map(p => p.colorIdx);
+  let nextColor = 0;
+  for (let i = 0; i < COLORS.length; i++) { if (!usedColors.includes(i)) { nextColor = i; break; } if (i === COLORS.length-1) nextColor = programs.length % COLORS.length; }
+  const newId = programs.length > 0 ? Math.max(...programs.map(p=>p.id)) + 1 : 1;
+  programs.push({ id: newId, name: `Programa ${programs.length+1}`, schools: [], startDate: '', endDate: '', colorIdx: nextColor, events: [] });
+  save();
+  renderDashboard();
+}
+
+function deleteProgram(id) {
+  const p = programs.find(x => x.id === id);
+  if (!confirm(`¿Eliminar "${p.name}" y todos sus eventos? Esta acción no se puede deshacer.`)) return;
+  programs = programs.filter(x => x.id !== id);
+  save();
+  renderDashboard();
+}
+
+// --- PROGRAM DETAIL ---
+function renderProgramDetail() {
+  const p=programs.find(x=>x.id===currentProg); const c=COLORS[p.colorIdx];
+  document.getElementById('detail-name').textContent=p.name;
+  document.getElementById('detail-dates').textContent=p.startDate||p.endDate ? `${fmtDate(p.startDate)} → ${fmtDate(p.endDate)}` : '';
+  document.getElementById('add-event-btn').style.cssText=`background:${c.bg};color:${c.accent};border-color:${c.accent}`;
+  document.getElementById('add-school-btn').style.background=c.accent;
+
+  // Schools list
+  const sl=document.getElementById('schools-list');
+  sl.innerHTML=(p.schools||[]).length>0
+    ? p.schools.map((s,i)=>`<div class="school-tag">
+        <span>🏫 ${s}</span>
+        <button class="school-tag-del" onclick="removeSchool(${i})" title="Eliminar">✕</button>
+      </div>`).join('')
+    : '<span style="font-size:13px;color:#94a3b8">Aún no hay colegios. Añade el primero.</span>';
+
+  // Stats
+  const todayStr=today();
+  const total=(p.events||[]).length;
+  const pending=(p.events||[]).filter(e=>e.date>=todayStr).length;
+  document.getElementById('detail-stats').innerHTML=`
+    <div class="stat-pill" style="background:${c.light}">
+      <div class="stat-label" style="color:#64748b">Colegios</div>
+      <div class="stat-val" style="color:${c.text}">${(p.schools||[]).length}</div>
+    </div>
+    <div class="stat-pill" style="background:${c.light}">
+      <div class="stat-label" style="color:#64748b">Total eventos</div>
+      <div class="stat-val" style="color:${c.text}">${total}</div>
+    </div>
+    <div class="stat-pill" style="background:${c.light}">
+      <div class="stat-label" style="color:#64748b">Pendientes</div>
+      <div class="stat-val" style="color:${c.text}">${pending}</div>
+    </div>
+  `;
+
+  // Events
+  const sorted=[...(p.events||[])].sort((a,b)=>a.date.localeCompare(b.date));
+  if (sorted.length===0) {
+    document.getElementById('events-list').innerHTML=`<div class="empty"><div class="empty-icon">📅</div><div class="empty-title">No hay eventos todavía</div><div class="empty-sub">Añade fechas importantes para este programa</div></div>`;
+    return;
+  }
+  document.getElementById('events-list').innerHTML=sorted.map(ev => {
+    const d=daysUntil(ev.date); const isPast=d!==null&&d<0;
+    return `<div class="event-item ${isPast?'past':''}">
+      <div class="event-top">
+        <div style="flex:1">
+          <div class="event-title-row">
+            <span class="event-title">${ev.title}</span>
+            <span class="type-tag" style="background:${c.light};color:${c.text}">${ev.type}</span>
+            ${!isPast?badgeHtml(d):'<span class="badge badge-done">Completado</span>'}
+          </div>
+          <div class="event-date">${fmtDate(ev.date)}${ev.time ? ' · 🕐 '+ev.time : ''}</div>
+          ${(ev.schools&&ev.schools.length)?`<div class="event-school-tag">🏫 ${ev.schools.map(s=>`<span class="event-school-chip">${s}</span>`).join('')}</div>`:(ev.school?`<div class="event-school-tag">🏫 ${ev.school}</div>`:'')}
+          ${ev.notes?`<div class="event-notes">${ev.notes}</div>`:''}
+        </div>
+        <div class="event-actions">
+          <button class="icon-btn" style="border-color:#e2e8f0;color:#475569" onclick="openEditEvent(${ev.id})">✏️</button>
+          <button class="icon-btn" style="border-color:#fecaca;color:#dc2626;background:#fff5f5" onclick="deleteEvent(${ev.id})">🗑️</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function addSchool() {
+  const inp=document.getElementById('new-school-input');
+  const name=inp.value.trim();
+  if (!name) return;
+  const p=programs.find(x=>x.id===currentProg);
+  if (!p.schools) p.schools=[];
+  if (p.schools.includes(name)) { inp.value=''; return; }
+  p.schools.push(name);
+  save(); inp.value=''; renderProgramDetail();
+}
+
+function removeSchool(idx) {
+  const p=programs.find(x=>x.id===currentProg);
+  p.schools.splice(idx,1);
+  // Clean up events that referenced this school (reset to "todos")
+  p.events.forEach(e => { if (e.school===p.schools[idx]) e.school=''; });
+  save(); renderProgramDetail();
+}
+
+// --- EVENT MODAL ---
+function openAddEvent() {
+  modalMode='add'; editingEventId=null;
+  document.getElementById('ev-program-field').style.display='none';
+  document.getElementById('modal-title').textContent='Nuevo evento';
+  document.getElementById('ev-title').value='';
+  document.getElementById('ev-date').value='';
+  document.getElementById('ev-time').value='';
+  document.getElementById('ev-type').value='Reunión inicial';
+  document.getElementById('ev-notes').value='';
+  populateSchoolChecks(currentProg, []);
+  document.getElementById('event-modal').classList.add('open');
+}
+function openEditEvent(evId) {
+  const p=programs.find(x=>x.id===currentProg);
+  const ev=p.events.find(e=>e.id===evId);
+  modalMode='edit'; editingEventId=evId;
+  document.getElementById('ev-program-field').style.display='none';
+  document.getElementById('modal-title').textContent='Editar evento';
+  document.getElementById('ev-title').value=ev.title;
+  document.getElementById('ev-date').value=ev.date;
+  document.getElementById('ev-time').value=ev.time||'';
+  document.getElementById('ev-type').value=ev.type;
+  document.getElementById('ev-notes').value=ev.notes||'';
+  const selectedSchools = ev.schools || (ev.school ? ev.school.split(', ') : []);
+  populateSchoolChecks(currentProg, selectedSchools);
+  document.getElementById('event-modal').classList.add('open');
+}
+function openQuickAddEvent() {
+  if (programs.length === 0) { alert('Primero añade al menos un programa.'); return; }
+  modalMode='quickadd'; editingEventId=null;
+  document.getElementById('ev-program-field').style.display='block';
+  document.getElementById('modal-title').textContent='Nuevo evento';
+  document.getElementById('ev-title').value='';
+  document.getElementById('ev-date').value='';
+  document.getElementById('ev-time').value='';
+  document.getElementById('ev-type').value='Reunión inicial';
+  document.getElementById('ev-notes').value='';
+  const progSel = document.getElementById('ev-program');
+  progSel.innerHTML = programs.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+  progSel.onchange = () => populateSchoolChecks(parseInt(progSel.value), []);
+  populateSchoolChecks(programs[0].id, []);
+  document.getElementById('event-modal').classList.add('open');
+}
+function populateSchoolChecks(progId, selectedList) {
+  const p=programs.find(x=>x.id===progId);
+  const box=document.getElementById('ev-school-checks');
+  const schoolList = (p&&p.schools)||[];
+  if (schoolList.length === 0) {
+    box.innerHTML = '<span style="font-size:12px;color:#94a3b8">Este programa aún no tiene colegios añadidos.</span>';
+    return;
+  }
+  box.innerHTML = schoolList.map(s => `
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#1e293b;cursor:pointer;">
+      <input type="checkbox" value="${s}" ${selectedList.includes(s)?'checked':''} style="width:16px;height:16px;">
+      ${s}
+    </label>
+  `).join('');
+}
+function getCheckedSchools() {
+  return Array.from(document.querySelectorAll('#ev-school-checks input[type=checkbox]:checked')).map(c => c.value);
+}
+function closeModal() { document.getElementById('event-modal').classList.remove('open'); }
+function saveEvent() {
+  const title=document.getElementById('ev-title').value.trim();
+  const date=document.getElementById('ev-date').value;
+  if (!title||!date) { alert('El título y la fecha son obligatorios.'); return; }
+  const targetProgId = modalMode==='quickadd' ? parseInt(document.getElementById('ev-program').value) : currentProg;
+  const p=programs.find(x=>x.id===targetProgId);
+  const schools = getCheckedSchools();
+  const evData={title, date, time:document.getElementById('ev-time').value, type:document.getElementById('ev-type').value, schools, school: schools.length ? schools.join(', ') : '', notes:document.getElementById('ev-notes').value.trim()};
+  if (modalMode==='add' || modalMode==='quickadd') p.events.push({id:Date.now(),...evData});
+  else { const ev=p.events.find(e=>e.id===editingEventId); Object.assign(ev,evData); }
+  save(); closeModal();
+  if (modalMode==='quickadd') renderDashboard();
+  else renderProgramDetail();
+}
+function deleteEvent(evId) {
+  if (!confirm('¿Eliminar este evento?')) return;
+  const p=programs.find(x=>x.id===currentProg);
+  p.events=p.events.filter(e=>e.id!==evId);
+  save(); renderProgramDetail();
+}
+
+// --- AGENDA ---
+function renderAgenda() {
+  const sel=document.getElementById('agenda-filter');
+  sel.innerHTML='<option value="all">Todos los programas</option>'+
+    programs.map(p=>`<option value="${p.id}">${p.name}</option>`).join('') +
+    `<option value="other">📌 Solo eventos puntuales</option>` +
+    `<option value="meetings">🤝 Solo reuniones</option>`;
+  const filter=sel.value||'all';
+  const todayStr=today();
+  const NEUTRAL = { bg:"#475569", accent:"#94a3b8", light:"#f1f5f9", text:"#475569" };
+  const MEETING_COLOR = { bg:"#0f172a", accent:"#0f172a", light:"#e2e8f0", text:"#0f172a" };
+
+  const meetingsAsEvents = meetings.map(m => ({ id:m.id, title:'🤝 '+m.reason, date:m.date, time:m.time, type:'Reunión', programId:'meeting', programName:'Reunión de equipo', school:m.location||'', colorIdx:-2 }));
+
+  let evs;
+  if (filter === 'meetings') {
+    evs = meetingsAsEvents;
+  } else if (filter === 'other') {
+    evs = allEventsWithOther().filter(e=>e.programId===null);
+  } else if (filter === 'all') {
+    evs = [...allEventsWithOther(), ...meetingsAsEvents].sort((a,b)=>a.date.localeCompare(b.date));
+  } else {
+    evs = allEventsWithOther().filter(e=>e.programId===parseInt(filter));
+  }
+
+  const future=evs.filter(e=>e.date>=todayStr);
+  const past=evs.filter(e=>e.date<todayStr).reverse();
+  if (evs.length===0) {
+    document.getElementById('agenda-content').innerHTML=`<div class="empty"><div class="empty-icon">📭</div><div class="empty-title">No hay eventos registrados</div><div class="empty-sub">Entra en cada programa para añadir fechas</div></div>`;
+    return;
+  }
+  function getColor(ev) { if (ev.colorIdx===-2) return MEETING_COLOR; if (ev.colorIdx===-1) return NEUTRAL; return COLORS[ev.colorIdx]; }
+  function getLabel(ev) {
+    if (ev.programId==='meeting') return '🤝 Reunión de equipo' + (ev.school?' · 📍 '+ev.school:'');
+    if (ev.programId===null) return '📌 Evento puntual';
+    return `${ev.programName}${ev.school?' · 🏫 '+ev.school:''}`;
+  }
+  function monthKey(dateStr) { return dateStr.slice(0,7); } // YYYY-MM
+  function monthLabel(key) {
+    const [y,m] = key.split('-').map(Number);
+    return `${MONTHS[m-1]} ${y}`;
+  }
+  function weekKey(dateStr) {
+    const [y,m,d] = dateStr.split('-').map(Number);
+    const date = new Date(y, m-1, d);
+    const dow = date.getDay();
+    const monday = new Date(date);
+    monday.setDate(date.getDate() - (dow===0?6:dow-1));
+    return `${monday.getFullYear()}-${String(monday.getMonth()+1).padStart(2,'0')}-${String(monday.getDate()).padStart(2,'0')}`;
+  }
+  function weekLabel(key) {
+    const [y,m,d] = key.split('-').map(Number);
+    const monday = new Date(y, m-1, d);
+    const sunday = new Date(monday);
+    sunday.setDate(monday.getDate()+6);
+    const sameMonth = monday.getMonth() === sunday.getMonth();
+    if (sameMonth) return `${monday.getDate()} – ${sunday.getDate()} de ${MONTHS[monday.getMonth()]} ${monday.getFullYear()}`;
+    return `${monday.getDate()} ${MONTHS[monday.getMonth()]} – ${sunday.getDate()} ${MONTHS[sunday.getMonth()]} ${sunday.getFullYear()}`;
+  }
+  function groupBy(list, keyFn) {
+    const groups = {};
+    list.forEach(ev => {
+      const k = keyFn(ev.date);
+      if (!groups[k]) groups[k] = [];
+      groups[k].push(ev);
+    });
+    return groups;
+  }
+  function futureItemHtml(ev) {
+    const c=getColor(ev);
+    return `<div class="agenda-item">
+        <div class="color-bar" style="background:${c.accent}"></div>
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="font-weight:700;font-size:14px;color:#1e293b">${ev.title}</span>
+            <span class="type-tag" style="background:${c.light};color:${c.text}">${ev.type}</span>
+          </div>
+          <div style="font-size:12px;margin-top:2px;color:${c.text};font-weight:600">${getLabel(ev)}</div>
+        </div>
+        <div class="agenda-right">
+          <div style="font-size:13px;font-weight:600;color:#1e293b">${fmtDate(ev.date)}${ev.time?' · 🕐 '+ev.time:''}</div>
+          <div style="margin-top:4px">${badgeHtml(daysUntil(ev.date))}</div>
+        </div>
+      </div>`;
+  }
+  function pastItemHtml(ev) {
+    return `<div class="agenda-item past">
+      <div class="color-bar" style="background:#cbd5e1"></div>
+      <div style="flex:1">
+        <div style="font-weight:600;font-size:13px;color:#475569">${ev.title}</div>
+        <div style="font-size:11px;color:#94a3b8">${getLabel(ev)}</div>
+      </div>
+      <div style="font-size:12px;color:#94a3b8">${fmtDate(ev.date)}${ev.time?' · '+ev.time:''}</div>
+    </div>`;
+  }
+
+  const groupMode = document.getElementById('agenda-group-mode').value || 'month';
+  const keyFn = groupMode === 'week' ? weekKey : monthKey;
+  const labelFn = groupMode === 'week' ? weekLabel : monthLabel;
+
+  let html='';
+  if (future.length>0) {
+    html+=`<div class="agenda-section-title" style="margin-top:0">Próximos</div>`;
+    const futureGroups = groupBy(future, keyFn);
+    const futureKeys = Object.keys(futureGroups).sort();
+    futureKeys.forEach(k => {
+      html += `<div class="agenda-month-header">${labelFn(k)}</div>`;
+      html += futureGroups[k].map(futureItemHtml).join('');
+    });
+  }
+  if (past.length>0) {
+    html+=`<div class="agenda-section-title" style="color:#94a3b8">Anteriores</div>`;
+    const pastGroups = groupBy(past, keyFn);
+    const pastKeys = Object.keys(pastGroups).sort().reverse();
+    pastKeys.forEach(k => {
+      html += `<div class="agenda-month-header" style="color:#94a3b8">${labelFn(k)}</div>`;
+      html += pastGroups[k].map(pastItemHtml).join('');
+    });
+  }
+  document.getElementById('agenda-content').innerHTML=html;
+}
+
+// --- CALENDAR ---
+function changeMonth(dir) {
+  calMonth+=dir;
+  if (calMonth>11){calMonth=0;calYear++;}
+  if (calMonth<0){calMonth=11;calYear--;}
+  renderCalendar();
+}
+function renderCalendar() {
+  document.getElementById('cal-month-label').textContent=`${MONTHS[calMonth]} ${calYear}`;
+  document.getElementById('cal-legend').innerHTML=programs.map(p=>
+    `<div class="cal-legend-item"><div class="dot" style="background:${COLORS[p.colorIdx].accent}"></div>${p.name}</div>`
+  ).join('') + `<div class="cal-legend-item"><div class="dot" style="background:#94a3b8"></div>Otros eventos</div>`
+    + `<div class="cal-legend-item"><div class="dot" style="background:#0f172a"></div>Reuniones</div>`;
+  const first=new Date(calYear,calMonth,1).getDay();
+  const days=new Date(calYear,calMonth+1,0).getDate();
+  const todayStr=today();
+  const allEvs=allEventsWithOther();
+  const NEUTRAL = { bg:"#475569", accent:"#94a3b8", light:"#f1f5f9", text:"#475569" };
+  const MEETING_COLOR = { bg:"#0f172a", accent:"#0f172a", light:"#e2e8f0", text:"#0f172a" };
+  let html='';
+  for(let i=0;i<first;i++) html+='<div class="cal-day"></div>';
+  for(let d=1;d<=days;d++){
+    const dateStr=`${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const dayEvs=allEvs.filter(e=>e.date===dateStr);
+    const dayMeetings=meetings.filter(m=>m.date===dateStr);
+    const isToday=dateStr===todayStr;
+    html+=`<div class="cal-day">
+      <div class="cal-day-num ${isToday?'today':''}">${d}</div>
+      ${dayMeetings.slice(0,2).map(m=>`<div class="cal-event-chip" style="background:${MEETING_COLOR.light};border-color:${MEETING_COLOR.accent}" title="Reunión: ${m.reason}">🤝 ${m.reason}</div>`).join('')}
+      ${dayEvs.slice(0,3).map(ev=>{const c=ev.colorIdx===-1?NEUTRAL:COLORS[ev.colorIdx];return`<div class="cal-event-chip" style="background:${c.light};border-color:${c.accent}" title="${ev.programName}${ev.school?' · '+ev.school:''}: ${ev.title}">${ev.title}</div>`;}).join('')}
+      ${dayEvs.length>3?`<div class="cal-more">+${dayEvs.length-3} más</div>`:''}
+    </div>`;
+  }
+  document.getElementById('cal-days').innerHTML=html;
+}
+
+
+// --- MEETINGS ---
+const WEEKDAY_SHORT = ["DOM","LUN","MAR","MIÉ","JUE","VIE","SÁB"];
+const MONTH_SHORT = ["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
+
+function renderMeetings() {
+  const todayStr = today();
+  const nowTime = new Date();
+  const sorted = [...meetings].sort((a,b) => (a.date+a.time).localeCompare(b.date+b.time));
+  const future = sorted.filter(m => m.date > todayStr || (m.date === todayStr));
+  const past = sorted.filter(m => m.date < todayStr);
+
+  if (sorted.length === 0) {
+    document.getElementById('meetings-content').innerHTML = `<div class="empty"><div class="empty-icon">🤝</div><div class="empty-title">No hay reuniones programadas</div><div class="empty-sub">Pulsa "+ Nueva reunión" para añadir la primera</div></div>`;
+    return;
+  }
+
+  function card(m, isPast) {
+    const [y, mo, d] = m.date.split('-');
+    const dateObj = new Date(m.date + 'T00:00:00');
+    const weekday = WEEKDAY_SHORT[dateObj.getDay()];
+    const monthShort = MONTH_SHORT[parseInt(mo)-1];
+    return `<div class="meeting-card ${isPast?'past':''}">
+      <div class="meeting-datebox">
+        <div style="font-size:9px;opacity:0.6;letter-spacing:0.5px">${weekday}</div>
+        <div class="meeting-day">${d}</div>
+        <div class="meeting-month">${monthShort}</div>
+        ${m.time ? `<div class="meeting-time">🕐 ${m.time}</div>` : ''}
+      </div>
+      <div class="meeting-body">
+        <div class="meeting-reason">${m.reason}</div>
+        ${m.location ? `<div class="meeting-meta">📍 ${m.location}</div>` : ''}
+        ${m.notes ? `<div class="meeting-notes">${m.notes}</div>` : ''}
+      </div>
+      <div class="meeting-actions">
+        <button class="icon-btn" style="border-color:#e2e8f0;color:#475569" onclick="openEditMeeting(${m.id})">✏️</button>
+        <button class="icon-btn" style="border-color:#fecaca;color:#dc2626;background:#fff5f5" onclick="deleteMeeting(${m.id})">🗑️</button>
+      </div>
+    </div>`;
+  }
+
+  let html = '';
+  if (future.length > 0) {
+    html += `<div class="agenda-section-title" style="margin-top:0">Próximas</div>`;
+    html += future.map(m => card(m, false)).join('');
+  }
+  if (past.length > 0) {
+    html += `<div class="agenda-section-title" style="color:#94a3b8">Anteriores</div>`;
+    html += [...past].reverse().map(m => card(m, true)).join('');
+  }
+  document.getElementById('meetings-content').innerHTML = html;
+}
+
+function openAddMeeting() {
+  meetingModalMode = 'add'; editingMeetingId = null;
+  document.getElementById('meeting-modal-title').textContent = 'Nueva reunión';
+  document.getElementById('mt-reason').value = '';
+  document.getElementById('mt-date').value = today();
+  document.getElementById('mt-time').value = '';
+  document.getElementById('mt-location').value = '';
+  document.getElementById('mt-notes').value = '';
+  document.getElementById('meeting-modal').classList.add('open');
+}
+function openEditMeeting(id) {
+  const m = meetings.find(x => x.id === id);
+  meetingModalMode = 'edit'; editingMeetingId = id;
+  document.getElementById('meeting-modal-title').textContent = 'Editar reunión';
+  document.getElementById('mt-reason').value = m.reason;
+  document.getElementById('mt-date').value = m.date;
+  document.getElementById('mt-time').value = m.time || '';
+  document.getElementById('mt-location').value = m.location || '';
+  document.getElementById('mt-notes').value = m.notes || '';
+  document.getElementById('meeting-modal').classList.add('open');
+}
+function closeMeetingModal() { document.getElementById('meeting-modal').classList.remove('open'); }
+function saveMeeting() {
+  const reason = document.getElementById('mt-reason').value.trim();
+  const date = document.getElementById('mt-date').value;
+  const time = document.getElementById('mt-time').value;
+  if (!reason || !date || !time) { alert('El motivo, la fecha y la hora son obligatorios.'); return; }
+  const data = { reason, date, time, location: document.getElementById('mt-location').value.trim(), notes: document.getElementById('mt-notes').value.trim() };
+  if (meetingModalMode === 'add') meetings.push({ id: Date.now(), ...data });
+  else { const m = meetings.find(x => x.id === editingMeetingId); Object.assign(m, data); }
+  saveMeetings(); closeMeetingModal(); renderMeetings();
+}
+function deleteMeeting(id) {
+  if (!confirm('¿Eliminar esta reunión?')) return;
+  meetings = meetings.filter(x => x.id !== id);
+  saveMeetings(); renderMeetings();
+}
+
+// --- OTHER EVENTS (sin programa) ---
+function renderOtherEvents() {
+  const todayStr = today();
+  const sorted = [...otherEvents].sort((a,b) => a.date.localeCompare(b.date));
+  const future = sorted.filter(e => e.date >= todayStr);
+  const past = sorted.filter(e => e.date < todayStr).reverse();
+
+  if (sorted.length === 0) {
+    document.getElementById('other-events-content').innerHTML = `<div class="empty"><div class="empty-icon">📌</div><div class="empty-title">No hay eventos sueltos</div><div class="empty-sub">Usa esta sección para fechas que no pertenecen a ningún programa</div></div>`;
+    return;
+  }
+
+  function row(ev, isPast) {
+    return `<div class="agenda-item ${isPast?'past':''}">
+      <div class="color-bar" style="background:#94a3b8"></div>
+      <div style="flex:1">
+        <div style="font-weight:700;font-size:14px;color:#1e293b">${ev.title}</div>
+        ${ev.notes ? `<div style="font-size:12px;color:#94a3b8;margin-top:2px">${ev.notes}</div>` : ''}
+      </div>
+      <div class="agenda-right">
+        <div style="font-size:13px;font-weight:600;color:#1e293b">${fmtDate(ev.date)}${ev.time ? ' · 🕐 '+ev.time : ''}</div>
+        ${!isPast ? `<div style="margin-top:4px">${badgeHtml(daysUntil(ev.date))}</div>` : ''}
+      </div>
+      <div class="event-actions" style="margin-left:4px">
+        <button class="icon-btn" style="border-color:#e2e8f0;color:#475569" onclick="openEditOtherEvent(${ev.id})">✏️</button>
+        <button class="icon-btn" style="border-color:#fecaca;color:#dc2626;background:#fff5f5" onclick="deleteOtherEvent(${ev.id})">🗑️</button>
+      </div>
+    </div>`;
+  }
+
+  let html = '';
+  if (future.length > 0) {
+    html += `<div class="agenda-section-title" style="margin-top:0">Próximos</div>`;
+    html += future.map(ev => row(ev, false)).join('');
+  }
+  if (past.length > 0) {
+    html += `<div class="agenda-section-title" style="color:#94a3b8">Anteriores</div>`;
+    html += past.map(ev => row(ev, true)).join('');
+  }
+  document.getElementById('other-events-content').innerHTML = html;
+}
+
+function openAddOtherEvent() {
+  otherEventModalMode = 'add'; editingOtherEventId = null;
+  document.getElementById('other-event-modal-title').textContent = 'Nuevo evento';
+  document.getElementById('oe-title').value = '';
+  document.getElementById('oe-date').value = '';
+  document.getElementById('oe-time').value = '';
+  document.getElementById('oe-notes').value = '';
+  document.getElementById('other-event-modal').classList.add('open');
+}
+function openEditOtherEvent(id) {
+  const ev = otherEvents.find(x => x.id === id);
+  otherEventModalMode = 'edit'; editingOtherEventId = id;
+  document.getElementById('other-event-modal-title').textContent = 'Editar evento';
+  document.getElementById('oe-title').value = ev.title;
+  document.getElementById('oe-date').value = ev.date;
+  document.getElementById('oe-time').value = ev.time || '';
+  document.getElementById('oe-notes').value = ev.notes || '';
+  document.getElementById('other-event-modal').classList.add('open');
+}
+function closeOtherEventModal() { document.getElementById('other-event-modal').classList.remove('open'); }
+function saveOtherEvent() {
+  const title = document.getElementById('oe-title').value.trim();
+  const date = document.getElementById('oe-date').value;
+  if (!title || !date) { alert('El título y la fecha son obligatorios.'); return; }
+  const data = { title, date, time: document.getElementById('oe-time').value, notes: document.getElementById('oe-notes').value.trim() };
+  if (otherEventModalMode === 'add') otherEvents.push({ id: Date.now(), ...data });
+  else { const ev = otherEvents.find(x => x.id === editingOtherEventId); Object.assign(ev, data); }
+  saveOtherEvents(); closeOtherEventModal(); renderOtherEvents();
+}
+function deleteOtherEvent(id) {
+  if (!confirm('¿Eliminar este evento?')) return;
+  otherEvents = otherEvents.filter(x => x.id !== id);
+  saveOtherEvents(); renderOtherEvents();
+}
+
+// --- EXPORT ICS ---
+function buildICS() {
+  const allEvs = allEventsWithOther();
+  const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//GestorEdu//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  allEvs.forEach(ev => {
+    const d = ev.date.replace(/-/g,'');
+    const uid = `${ev.id}-${ev.programId||'oe'}@gestoredu`;
+    const summary = ev.programId ? `${ev.programName}${ev.school?' ['+ev.school+']':''}: ${ev.title}` : `${ev.title}`;
+    const desc = [ev.type, ev.notes].filter(Boolean).join(' | ');
+    lines.push('BEGIN:VEVENT');
+    lines.push(`UID:${uid}`);
+    lines.push(`DTSTART;VALUE=DATE:${d}`);
+    lines.push(`DTEND;VALUE=DATE:${d}`);
+    lines.push(`SUMMARY:${summary}`);
+    if (desc) lines.push(`DESCRIPTION:${desc}`);
+    lines.push('END:VEVENT');
+  });
+  meetings.forEach(m => {
+    const d = m.date.replace(/-/g,'');
+    const t = m.time.replace(':','') + '00';
+    lines.push('BEGIN:VEVENT');
+    lines.push(`UID:${m.id}-meeting@gestoredu`);
+    lines.push(`DTSTART:${d}T${t}`);
+    lines.push(`SUMMARY:🤝 ${m.reason}`);
+    const desc = [m.location, m.notes].filter(Boolean).join(' | ');
+    if (desc) lines.push(`DESCRIPTION:${desc}`);
+    if (m.location) lines.push(`LOCATION:${m.location}`);
+    lines.push('END:VEVENT');
+  });
+  lines.push('END:VCALENDAR');
+  return lines.join('\r\n');
+}
+
+function exportICS() {
+  const allEvs = allEventsWithOther();
+  if (allEvs.length === 0 && meetings.length === 0) { alert('No hay eventos para exportar. Añade eventos primero.'); return; }
+  showExportFallback(buildICS());
+}
+
+function showExportFallback(icsContent) {
+  const allEvs = allEventsWithOther();
+  const exportItems = [
+    ...allEvs.map(ev => ({title: ev.title, date: ev.date, label: ev.programId?`${ev.programName}${ev.school?' ['+ev.school+']':''}: ${ev.title}`:ev.title, details: [ev.type, ev.notes].filter(Boolean).join(' | ')})),
+    ...meetings.map(m => ({title: '🤝 '+m.reason, date: m.date, label: `🤝 ${m.reason}`, details: [m.location, m.notes].filter(Boolean).join(' | ')}))
+  ].sort((a,b) => a.date.localeCompare(b.date));
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay open';
+  overlay.id = 'export-fallback-modal';
+  overlay.innerHTML = `
+    <div class="modal" style="max-width:480px">
+      <div class="modal-title">📅 Añadir a Google Calendar</div>
+      <div style="font-size:13px;color:#475569;margin-bottom:14px;line-height:1.5">
+        En iPad lo más fiable es añadir cada evento con un toque. Pulsa cada uno y se abrirá Google Calendar ya rellenado, solo tienes que guardar.
+      </div>
+      <div style="max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:14px">
+        ${exportItems.map(item => {
+          const d = item.date.replace(/-/g,'');
+          const title = encodeURIComponent(item.label);
+          const details = encodeURIComponent(item.details);
+          const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${d}/${d}&details=${details}`;
+          return `<a href="${gcalUrl}" target="_blank" style="display:flex;justify-content:space-between;align-items:center;text-decoration:none;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 12px;">
+            <span style="font-size:13px;color:#1e293b;font-weight:600">${item.title}</span>
+            <span style="font-size:11px;color:#64748b">${fmtDate(item.date)} ›</span>
+          </a>`;
+        }).join('')}
+      </div>
+      <div style="font-size:12px;color:#94a3b8;margin-bottom:10px;border-top:1px solid #f1f5f9;padding-top:12px">
+        Alternativa: copia todo el texto técnico y pégalo en una nota con extensión .ics para importarlo de golpe.
+      </div>
+      <textarea id="ics-text-area" readonly style="width:100%;height:90px;font-family:monospace;font-size:10px;border:1.5px solid #e2e8f0;border-radius:8px;padding:8px;color:#1e293b;">${icsContent}</textarea>
+      <div class="modal-actions">
+        <button class="btn-primary" style="background:#0f172a" onclick="copyICS()">Copiar texto</button>
+        <button class="btn-secondary" onclick="document.getElementById('export-fallback-modal').remove()">Cerrar</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+}
+
+function copyICS() {
+  const ta = document.getElementById('ics-text-area');
+  ta.select();
+  ta.setSelectionRange(0, 999999);
+  try {
+    navigator.clipboard.writeText(ta.value).then(() => alert('✅ Copiado. Ahora pégalo en un email o una nota con extensión .ics'));
+  } catch(e) {
+    document.execCommand('copy');
+    alert('✅ Copiado. Ahora pégalo en un email o una nota con extensión .ics');
+  }
+}
+
+// --- PRINT ---
+function togglePrintMenu() {
+  const m = document.getElementById('print-menu');
+  m.style.display = m.style.display === 'none' ? 'block' : 'none';
+}
+function closePrintMenu() { document.getElementById('print-menu').style.display = 'none'; }
+document.addEventListener('click', (e) => {
+  const wrapper = document.getElementById('print-menu-wrapper');
+  if (wrapper && !wrapper.contains(e.target)) closePrintMenu();
+});
+
+function printMonthGrid() {
+  const first=new Date(calYear,calMonth,1).getDay();
+  const days=new Date(calYear,calMonth+1,0).getDate();
+  const allEvs=allEventsWithOther();
+  const NEUTRAL = { accent:"#94a3b8" };
+  const MEETING_COLOR = { accent:"#0f172a" };
+  const weekdayNames = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+
+  let cellsHtml = '';
+  for(let i=0;i<first;i++) cellsHtml += '<div class="pm-cell pm-empty"></div>';
+  for(let d=1;d<=days;d++){
+    const dateStr=`${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const dayEvs=allEvs.filter(e=>e.date===dateStr).sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99'));
+    const dayMeetings=meetings.filter(m=>m.date===dateStr).sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99'));
+    cellsHtml += `<div class="pm-cell">
+      <div class="pm-daynum">${d}</div>
+      ${dayMeetings.map(m=>`<div class="pm-item" style="border-left-color:${MEETING_COLOR.accent}">🤝${m.time?' '+m.time:''} ${m.reason}</div>`).join('')}
+      ${dayEvs.map(ev=>{const accent=ev.colorIdx===-1?NEUTRAL.accent:COLORS[ev.colorIdx].accent; const label=ev.programId?ev.title:'📌 '+ev.title; return `<div class="pm-item" style="border-left-color:${accent}">${ev.time?ev.time+' ':''}${label}</div>`;}).join('')}
+    </div>`;
+  }
+  // fill trailing cells to complete the grid (optional, keeps layout clean)
+  const totalCells = first + days;
+  const remainder = totalCells % 7;
+  if (remainder !== 0) { for (let i=0;i<7-remainder;i++) cellsHtml += '<div class="pm-cell pm-empty"></div>'; }
+
+  const legendHtml = programs.map(p => `<span class="pm-legend-item"><span class="pm-dot" style="background:${COLORS[p.colorIdx].accent}"></span>${p.name}</span>`).join('') +
+    `<span class="pm-legend-item"><span class="pm-dot" style="background:#94a3b8"></span>Otros eventos</span>` +
+    `<span class="pm-legend-item"><span class="pm-dot" style="background:#0f172a"></span>Reuniones</span>`;
+
+  document.getElementById('print-content').innerHTML = `
+    <div class="pm-wrapper">
+      <h1 style="margin-bottom:4px">${MONTHS[calMonth]} ${calYear}</h1>
+      <div class="pm-legend">${legendHtml}</div>
+      <div class="pm-grid">
+        ${weekdayNames.map(w=>`<div class="pm-weekday">${w}</div>`).join('')}
+        ${cellsHtml}
+      </div>
+    </div>
+  `;
+  window.print();
+}
+
+function printWeekGrid() {
+  const todayDate = new Date();
+  const dow = todayDate.getDay(); // 0=Dom
+  const monday = new Date(todayDate);
+  monday.setDate(todayDate.getDate() - (dow === 0 ? 6 : dow - 1)); // start week on Monday
+  const weekDays = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(monday);
+    d.setDate(monday.getDate() + i);
+    weekDays.push(d);
+  }
+  const allEvs = allEventsWithOther();
+  const NEUTRAL = { accent:"#94a3b8" };
+  const MEETING_COLOR = { accent:"#0f172a" };
+  const weekdayNames2 = ["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
+  const todayStr = today();
+
+  const cellsHtml2 = weekDays.map((d, idx) => {
+    const dateStr = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const dayEvs = allEvs.filter(e=>e.date===dateStr).sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99'));
+    const dayMeetings = meetings.filter(m=>m.date===dateStr).sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99'));
+    const isToday = dateStr === todayStr;
+    return `<div class="pw-cell ${isToday?'pw-today':''}">
+      <div class="pw-header">
+        <span class="pw-weekday">${weekdayNames2[idx]}</span>
+        <span class="pw-daynum">${d.getDate()}/${d.getMonth()+1}</span>
+      </div>
+      <div class="pw-items">
+        ${dayMeetings.map(m=>`<div class="pw-item" style="border-left-color:${MEETING_COLOR.accent}">🤝${m.time?' '+m.time:''} ${m.reason}${m.location?' — '+m.location:''}</div>`).join('')}
+        ${dayEvs.map(ev=>{const accent=ev.colorIdx===-1?NEUTRAL.accent:COLORS[ev.colorIdx].accent; const label=ev.programId?`${ev.title}`:'📌 '+ev.title; const sub=ev.programId?ev.programName+(ev.school?' · '+ev.school:''):''; return `<div class="pw-item" style="border-left-color:${accent}">${ev.time?'<b>'+ev.time+'</b> ':''}${label}${sub?`<div class="pw-item-sub">${sub}</div>`:''}</div>`;}).join('')}
+        ${(dayEvs.length===0 && dayMeetings.length===0) ? '<div class="pw-empty-day">—</div>' : ''}
+      </div>
+    </div>`;
+  }).join('');
+
+  const legendHtml2 = programs.map(p => `<span class="pm-legend-item"><span class="pm-dot" style="background:${COLORS[p.colorIdx].accent}"></span>${p.name}</span>`).join('') +
+    `<span class="pm-legend-item"><span class="pm-dot" style="background:#94a3b8"></span>Otros eventos</span>` +
+    `<span class="pm-legend-item"><span class="pm-dot" style="background:#0f172a"></span>Reuniones</span>`;
+
+  const rangeLabel = `${weekDays[0].getDate()} ${MONTHS[weekDays[0].getMonth()]} — ${weekDays[6].getDate()} ${MONTHS[weekDays[6].getMonth()]} ${weekDays[6].getFullYear()}`;
+
+  document.getElementById('print-content').innerHTML = `
+    <div class="pm-wrapper">
+      <h1 style="margin-bottom:4px">Semana del ${rangeLabel}</h1>
+      <div class="pm-legend">${legendHtml2}</div>
+      <div class="pw-grid">${cellsHtml2}</div>
+    </div>
+  `;
+  window.print();
+}
+
+function printAll() {
+  const todayStr = today();
+  const html = programs.map((p, idx) => {
+    const c = COLORS[p.colorIdx];
+    const sorted = [...(p.events||[])].sort((a,b)=>a.date.localeCompare(b.date));
+    return `<div class="print-program" style="border-left-color:${c.accent}">
+      <h2>
+        <span class="print-color-swatch" style="background:${c.accent}"></span>
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:4px;background:#000;color:#fff;font-size:11px;font-weight:800;flex-shrink:0">${idx+1}</span>
+        ${p.name}
+      </h2>
+      <div class="print-dates">${fmtDate(p.startDate)} → ${fmtDate(p.endDate)}</div>
+      <div class="print-schools"><b>Colegios:</b> ${(p.schools||[]).length ? p.schools.join(', ') : 'Sin colegios asignados'}</div>
+      ${sorted.length === 0 ? '<div style="font-size:12px;color:#94a3b8">Sin eventos</div>' :
+        sorted.map(ev => `<div class="print-event-row">
+          <span><b>${ev.title}</b> (${ev.type})${ev.school ? ' — '+ev.school : ''}${ev.notes ? ' — '+ev.notes : ''}</span>
+          <span>${fmtDate(ev.date)}</span>
+        </div>`).join('')
+      }
+    </div>`;
+  }).join('');
+  document.getElementById('print-content').innerHTML =
+    `<h1 style="margin-bottom:16px">Mis Programas — ${fmtDate(todayStr)}</h1>` + html;
+  window.print();
+}
+
+// --- INIT ---
+load();
+const now=new Date(); calYear=now.getFullYear(); calMonth=now.getMonth();
+renderDashboard();
+</script>
+</body>
+</html>
