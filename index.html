@@ -271,6 +271,7 @@
         <input class="add-school-input" id="new-school-input" placeholder="Nombre del colegio..." onkeydown="if(event.key==='Enter')addSchool()">
         <button class="add-school-btn" id="add-school-btn" onclick="addSchool()">+ Añadir</button>
       </div>
+      <button onclick="openSchoolPicker()" style="width:100%;margin-top:8px;background:#f1f5f9;color:#1e293b;border:1.5px dashed #cbd5e1;border-radius:8px;padding:8px;font-weight:600;font-size:13px;">📋 Elegir de listado (Cartagena y alrededores)</button>
     </div>
     <div class="stats-row" id="detail-stats"></div>
     <div class="section-header">
@@ -416,6 +417,19 @@
   </div>
 </div>
 
+<!-- SCHOOL PICKER MODAL -->
+<div class="modal-overlay" id="school-picker-modal">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-title">📋 Elegir colegios de Cartagena y alrededores</div>
+    <input id="school-picker-search" placeholder="Buscar colegio..." style="width:100%;border:1.5px solid #e2e8f0;border-radius:8px;padding:8px 10px;font-size:13px;margin-bottom:10px;box-sizing:border-box" oninput="renderSchoolPickerList()">
+    <div id="school-picker-list" style="max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;border:1.5px solid #e2e8f0;border-radius:8px;padding:8px;margin-bottom:14px;"></div>
+    <div class="modal-actions">
+      <button class="btn-primary" style="background:#0f172a" onclick="addPickedSchools()">Añadir seleccionados</button>
+      <button class="btn-secondary" onclick="closeSchoolPicker()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const COLORS = [
   { bg:"#1a1a2e", accent:"#e94560", light:"#ffeef1", text:"#e94560" },
@@ -432,6 +446,44 @@ const COLORS = [
   { bg:"#191c24", accent:"#94a3b8", light:"#f1f5f9", text:"#475569" },
 ];
 const MONTHS = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+
+const CARTAGENA_SCHOOLS = [
+  "CEIP La Aljorra","CEIP Aníbal","CEIP Antonio Machado","CEIP Asdrúbal","CEIP Atalaya",
+  "CEIP Azorín","CEIP Beethoven","CEIP Carthago","CEIP Ciudad Jardín","CEIP Concepción Arenal",
+  "CEIP Cuatro Santos","CEIP Feliciano Sánchez Saura","CEIP Félix Rodríguez de la Fuente",
+  "CEIP Fernando Garrido","CEIP Gabriela Mistral","CEIP HH. San Isidoro y Santa Florentina",
+  "CEIP José María Lapuerta","CEIP La Asomada","CEIP La Concepción","CEIP Los Alumbres",
+  "CEIP Luis Calandre","CEIP Luis Vives","CEIP Mare Nostrum","CEIP Mastia","CEIP Mediterráneo",
+  "CEIP Nuestra Señora de los Dolores","CEIP Nuestra Señora del Mar","CEIP Poeta Antonio Oliver",
+  "CEIP Puig Campillo","CEIP San Antonio Abad","CEIP San Cristóbal","CEIP San Félix",
+  "CEIP San Francisco Javier","CEIP San Fulgencio","CEIP San Ginés de la Jara","CEIP San Isidoro",
+  "CEIP San Isidro","CEIP Santa Florentina","CEIP Santa María del Buen Aire","CEIP Santiago Apóstol",
+  "CEIP Stella Maris","CEIP Vicente Medina","CEIP Vicente Ros","CEIP Virgen de Begoña",
+  "CEIP Virgen del Carmen","CEIP Virginia Pérez",
+  "CEE Primitiva López","CEI Hazim","CEI Jardines","CEI Pipiripao",
+  "CAI Leonardo Da Vinci",
+  "Colegio Hispania","Colegio La Encarnación","Colegio La Inmaculada (Franciscanos)",
+  "Colegio La Vaguada","Colegio Leonardo Da Vinci","Colegio Miralmonte","Colegio Narval",
+  "Colegio Patronato Sagrado Corazón de Jesús","Colegio Peñas Blancas","Colegio Sagrada Familia (Maristas)",
+  "Colegio Sagrado Corazón","Colegio San Juan Bosco-Salesianos","Colegio San Vicente de Paúl",
+  "Colegio Santa Joaquina de Vedruna (Carmelitas)","Colegio Santa María Micaela (Adoratrices)",
+  "Centro Educativo Privado Agave International School",
+  "C.E.P. Antonio de Ulloa",
+  "C.I.F.P. Carlos III","C.I.F.P. Hespérides","C.I.F.P. Hostelería y Turismo",
+  "Centro Integrado de Formación Profesional Politécnico",
+  "Centro ISEN Formación Profesional","Centro Privado de Formación Profesional San Antonio",
+  "I.E.S. Arturo Pérez-Reverte","I.E.S. Ben Arabi","I.E.S. Carthago Spartaria","I.E.S. El Bohío",
+  "I.E.S. Isaac Peral","I.E.S. Jiménez de la Espada","I.E.S. Juan Sebastián Elcano",
+  "I.E.S. Las Salinas del Mar Menor","I.E.S. Los Molinos","I.E.S. Mediterráneo",
+  "I.E.S. Pedro Peñalver","I.E.S. San Isidoro","I.E.S. Santa Lucía","I.E.S.O. Galileo",
+  "Escuela Oficial de Idiomas Cartagena","Conservatorio Profesional de Música",
+  "Escuela Infantil Municipal Bambi","Escuela Infantil Municipal Barrio Peral",
+  "Escuela Infantil Municipal La Aljorra","Escuela Infantil Municipal La Concepción",
+  "Escuela Infantil Municipal La Milagrosa","Escuela Infantil Municipal La Palma",
+  "Escuela Infantil Municipal Pozo Estrecho","Escuela Infantil Municipal San Isidoro",
+  "Escuela Infantil Municipal Villalba","Escuela Infantil Municipal Virgen de la Caridad",
+  "Escuela Infantil Municipal Vista Alegre","Escuela Alma Montessori"
+].sort((a,b)=>a.localeCompare(b,'es'));
 
 let programs = [];
 let meetings = [];
@@ -708,6 +760,43 @@ function removeSchool(idx) {
   // Clean up events that referenced this school (reset to "todos")
   p.events.forEach(e => { if (e.school===p.schools[idx]) e.school=''; });
   save(); renderProgramDetail();
+}
+
+// --- SCHOOL PICKER (Cartagena y alrededores) ---
+function openSchoolPicker() {
+  document.getElementById('school-picker-search').value = '';
+  renderSchoolPickerList();
+  document.getElementById('school-picker-modal').classList.add('open');
+}
+function closeSchoolPicker() {
+  document.getElementById('school-picker-modal').classList.remove('open');
+}
+function renderSchoolPickerList() {
+  const p = programs.find(x=>x.id===currentProg);
+  const already = (p && p.schools) || [];
+  const query = document.getElementById('school-picker-search').value.trim().toLowerCase();
+  const filtered = CARTAGENA_SCHOOLS.filter(s => s.toLowerCase().includes(query));
+  const box = document.getElementById('school-picker-list');
+  if (filtered.length === 0) {
+    box.innerHTML = '<span style="font-size:12px;color:#94a3b8">Sin resultados.</span>';
+    return;
+  }
+  box.innerHTML = filtered.map(s => {
+    const isAlready = already.includes(s);
+    return `<label style="display:flex;align-items:center;gap:8px;font-size:13px;color:${isAlready?'#94a3b8':'#1e293b'};cursor:${isAlready?'default':'pointer'};padding:4px 2px;">
+      <input type="checkbox" value="${s}" ${isAlready?'checked disabled':''} class="school-picker-check" style="width:16px;height:16px;">
+      ${s}${isAlready?' <span style="font-size:11px">(ya añadido)</span>':''}
+    </label>`;
+  }).join('');
+}
+function addPickedSchools() {
+  const p = programs.find(x=>x.id===currentProg);
+  if (!p.schools) p.schools = [];
+  const checked = Array.from(document.querySelectorAll('.school-picker-check:checked:not(:disabled)')).map(c => c.value);
+  checked.forEach(s => { if (!p.schools.includes(s)) p.schools.push(s); });
+  save();
+  closeSchoolPicker();
+  renderProgramDetail();
 }
 
 // --- EVENT MODAL ---
