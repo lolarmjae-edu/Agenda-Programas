@@ -201,6 +201,19 @@
     .pw-item-sub { font-size: 8px; color: #94a3b8; }
     .pw-empty-day { font-size: 10px; color: #cbd5e1; text-align: center; margin-top: 10px; }
   }
+  .data-box { background:#fff; border:1.5px solid #e2e8f0; border-radius:14px; padding:18px; margin-bottom:16px; }
+  .data-box-title { font-weight:800; font-size:15px; color:#0f172a; margin-bottom:4px; }
+  .data-box-text { font-size:13px; color:#64748b; margin-bottom:12px; }
+  .data-btn { background:#0f172a; color:#fff; border:none; border-radius:8px; padding:10px 16px; font-weight:700; font-size:14px; cursor:pointer; }
+  .data-btn:disabled { opacity:.4; cursor:not-allowed; }
+  .data-btn-green { background:#059669; margin-top:8px; }
+  #json-text { width:100%; margin-top:12px; border:1.5px solid #e2e8f0; border-radius:8px; padding:10px; font-family:monospace; font-size:12px; box-sizing:border-box; }
+  #json-preview { margin-top:12px; font-size:13px; }
+  .json-ok { background:#ecfdf5; color:#065f46; border-radius:8px; padding:10px 12px; }
+  .json-err { background:#fee2e2; color:#991b1b; border-radius:8px; padding:10px 12px; }
+  .json-ok ul { margin:6px 0 0 18px; padding:0; }
+  .data-radio { display:block; font-size:14px; color:#1e293b; margin:6px 0; }
+  .data-note { font-size:12px; color:#94a3b8; margin-top:10px; }
   .print-only { display: none; }
 </style>
 </head>
@@ -215,6 +228,7 @@
       <button class="nav-btn" onclick="showPage('calendar')">Calendario</button>
       <button class="nav-btn" onclick="showPage('meetings')">Reuniones</button>
       <button class="nav-btn" onclick="showPage('otherEvents')">Otros eventos</button>
+      <button class="nav-btn" onclick="showPage('data')">💾 Datos</button>
       <div style="position:relative" id="print-menu-wrapper">
         <button class="nav-btn" onclick="togglePrintMenu()" style="color:#38bdf8">🖨️ Imprimir</button>
         <div id="print-menu" style="display:none;position:absolute;top:100%;right:0;background:#fff;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.18);padding:6px;min-width:220px;z-index:60;margin-top:4px;">
@@ -358,6 +372,38 @@
   </div>
 </div>
 
+<!-- DATOS: ABRIR / CARGAR JSON -->
+<div id="page-data" class="page">
+  <div class="container">
+    <div class="page-title">Datos</div>
+    <div class="page-sub">Guarda una copia de la agenda o recupera una que ya tengas</div>
+
+    <div class="data-box">
+      <div class="data-box-title">1. Guardar copia</div>
+      <div class="data-box-text">Descarga todos los programas, reuniones y otros eventos en un archivo JSON.</div>
+      <button class="data-btn" onclick="downloadJSON()">⬇️ Guardar JSON</button>
+    </div>
+
+    <div class="data-box">
+      <div class="data-box-title">2. Abrir JSON</div>
+      <div class="data-box-text">Elige un archivo o pega el texto. Antes de cargar nada verás qué contiene.</div>
+      <input type="file" id="json-file" accept=".json,application/json" style="display:none" onchange="openJSONFile(event)">
+      <button class="data-btn" onclick="document.getElementById('json-file').click()">📂 Abrir archivo JSON</button>
+      <textarea id="json-text" rows="7" placeholder="…o pega aquí el contenido del JSON" oninput="previewJSON()"></textarea>
+      <div id="json-preview"></div>
+    </div>
+
+    <div class="data-box">
+      <div class="data-box-title">3. Cargar JSON</div>
+      <div class="data-box-text">Elige cómo quieres meter los datos en la agenda.</div>
+      <label class="data-radio"><input type="radio" name="load-mode" value="replace" checked> Sustituir todo lo que hay ahora</label>
+      <label class="data-radio"><input type="radio" name="load-mode" value="merge"> Añadir a lo que ya hay (sin duplicar)</label>
+      <button class="data-btn data-btn-green" id="json-load-btn" onclick="loadJSON()" disabled>✅ Cargar JSON</button>
+      <div class="data-note">Consejo: guarda una copia (paso 1) antes de sustituir.</div>
+    </div>
+  </div>
+</div>
+
 <!-- OTHER EVENTS -->
 <div id="page-otherEvents" class="page">
   <div class="container">
@@ -485,6 +531,13 @@ const CARTAGENA_SCHOOLS = [
   "Escuela Infantil Municipal Vista Alegre","Escuela Alma Montessori"
 ].sort((a,b)=>a.localeCompare(b,'es'));
 
+// Almacenamiento seguro: si el navegador no deja guardar, se trabaja en memoria
+const _mem = {};
+const store = {
+  getItem(k){ try { return window.localStorage.getItem(k); } catch(e){ return k in _mem ? _mem[k] : null; } },
+  setItem(k,v){ try { window.localStorage.setItem(k,v); } catch(e){ _mem[k]=String(v); } }
+};
+
 let programs = [];
 let meetings = [];
 let otherEvents = [];
@@ -494,11 +547,11 @@ let editingMeetingId = null;
 let editingOtherEventId = null;
 let calYear, calMonth, modalMode = 'add', meetingModalMode = 'add', otherEventModalMode = 'add';
 
-function save() { localStorage.setItem('gestoredu_v5', JSON.stringify(programs)); }
-function saveMeetings() { localStorage.setItem('gestoredu_meetings_v1', JSON.stringify(meetings)); }
-function saveOtherEvents() { localStorage.setItem('gestoredu_other_events_v1', JSON.stringify(otherEvents)); }
+function save() { store.setItem('gestoredu_v5', JSON.stringify(programs)); }
+function saveMeetings() { store.setItem('gestoredu_meetings_v1', JSON.stringify(meetings)); }
+function saveOtherEvents() { store.setItem('gestoredu_other_events_v1', JSON.stringify(otherEvents)); }
 function load() {
-  const d = localStorage.getItem('gestoredu_v5');
+  const d = store.getItem('gestoredu_v5');
   if (d) { programs = JSON.parse(d); }
   else {
     programs = Array.from({length:10}, (_,i) => ({
@@ -511,9 +564,9 @@ function load() {
     if (!p.schools) p.schools = p.school ? [p.school] : [];
     delete p.school;
   });
-  const md = localStorage.getItem('gestoredu_meetings_v1');
+  const md = store.getItem('gestoredu_meetings_v1');
   meetings = md ? JSON.parse(md) : [];
-  const od = localStorage.getItem('gestoredu_other_events_v1');
+  const od = store.getItem('gestoredu_other_events_v1');
   otherEvents = od ? JSON.parse(od) : [];
 }
 
@@ -555,7 +608,7 @@ function showPage(name, progId) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('page-'+name).classList.add('active');
-  const navMap = {dashboard:0,agenda:1,calendar:2,meetings:3,otherEvents:4};
+  const navMap = {dashboard:0,agenda:1,calendar:2,meetings:3,otherEvents:4,data:5};
   if (navMap[name]!==undefined) document.querySelectorAll('.nav-btn')[navMap[name]].classList.add('active');
   if (name==='dashboard') renderDashboard();
   if (name==='program' && progId) { currentProg=progId; renderProgramDetail(); }
@@ -568,14 +621,16 @@ function showPage(name, progId) {
 // --- DASHBOARD ---
 function renderDashboard() {
   const todayStr = today();
-  const allEvs = allEventsSorted().filter(e => e.date >= todayStr).slice(0,7);
+  const allEvs = [...allEventsWithOther(),
+    ...meetings.map(m => ({...m, title:m.reason, programName:'🤝 Reunión', colorIdx:-2}))]
+    .filter(e => e.date >= todayStr).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,7);
   document.getElementById('page-sub-count').textContent = `${programs.length} programa${programs.length!==1?'s':''} educativo${programs.length!==1?'s':''} anual${programs.length!==1?'es':''}`;
   const strip = document.getElementById('upcoming-strip');
   if (allEvs.length>0) {
     strip.innerHTML = `<div class="upcoming-strip">
       <div class="strip-title">⚡ Próximos eventos</div>
       ${allEvs.map(ev => {
-        const c=COLORS[ev.colorIdx];
+        const c = ev.colorIdx===-1 ? {accent:'#94a3b8'} : ev.colorIdx===-2 ? {accent:'#0f172a'} : COLORS[ev.colorIdx];
         const schoolLabel = ev.school ? ` · ${ev.school}` : '';
         return `<div class="strip-item">
           <div class="dot" style="background:${c.accent}"></div>
@@ -1428,6 +1483,107 @@ function printAll() {
   document.getElementById('print-content').innerHTML =
     `<h1 style="margin-bottom:16px">Mis Programas — ${fmtDate(todayStr)}</h1>` + html;
   window.print();
+}
+
+// --- DATOS: GUARDAR / ABRIR / CARGAR JSON ---
+let pendingJSON = null;
+
+function downloadJSON() {
+  const data = { app:'GestorEdu', version:1, exportado:new Date().toISOString(), programs, meetings, otherEvents };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'GestorEdu_' + today() + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+function openJSONFile(e) {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { document.getElementById('json-text').value = r.result; previewJSON(f.name); };
+  r.readAsText(f, 'utf-8');
+  e.target.value = '';
+}
+
+function normalizeJSON(obj) {
+  // Admite la copia completa {programs, meetings, otherEvents} o solo la lista de programas
+  if (Array.isArray(obj)) return { programs: obj, meetings: [], otherEvents: [] };
+  if (!obj || typeof obj !== 'object') throw new Error('El JSON no tiene el formato de GestorEdu.');
+  const progs = obj.programs || obj.programas;
+  const mts = obj.meetings || obj.reuniones || [];
+  const oes = obj.otherEvents || obj.otrosEventos || [];
+  if (!Array.isArray(progs) && !Array.isArray(mts) && !Array.isArray(oes))
+    throw new Error('No encuentro programas, reuniones ni otros eventos en el archivo.');
+  return {
+    programs: Array.isArray(progs) ? progs : null,
+    meetings: Array.isArray(mts) ? mts : [],
+    otherEvents: Array.isArray(oes) ? oes : []
+  };
+}
+
+function previewJSON(fileName) {
+  const txt = document.getElementById('json-text').value.trim();
+  const box = document.getElementById('json-preview');
+  const btn = document.getElementById('json-load-btn');
+  pendingJSON = null; btn.disabled = true;
+  if (!txt) { box.innerHTML = ''; return; }
+  try {
+    const d = normalizeJSON(JSON.parse(txt));
+    const progs = d.programs || [];
+    const nEv = progs.reduce((n,p) => n + ((p.events||[]).length), 0);
+    const lista = progs.slice(0,12).map(p =>
+      `<li>${escapeHtml(p.name || 'Sin nombre')} · ${(p.events||[]).length} eventos · ${(p.schools||[]).length} centros</li>`).join('');
+    box.innerHTML = `<div class="json-ok"><b>JSON correcto${typeof fileName==='string' ? ' ('+escapeHtml(fileName)+')' : ''}</b><br>
+      ${progs.length} programas, ${nEv} eventos, ${d.meetings.length} reuniones y ${d.otherEvents.length} otros eventos.
+      ${lista ? '<ul>'+lista+'</ul>' : ''}${progs.length>12 ? '<div>…y '+(progs.length-12)+' más</div>' : ''}</div>`;
+    pendingJSON = d; btn.disabled = false;
+  } catch (err) {
+    box.innerHTML = `<div class="json-err"><b>No se puede leer.</b> ${escapeHtml(err.message)}</div>`;
+  }
+}
+
+function escapeHtml(t) {
+  return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function mergeById(current, incoming) {
+  const out = current.map(x => ({...x}));
+  incoming.forEach(item => {
+    const i = out.findIndex(x => x.id === item.id);
+    if (i === -1) out.push(item);
+    else if (Array.isArray(out[i].events) && Array.isArray(item.events)) {
+      out[i] = {...out[i], ...item, events: mergeById(out[i].events, item.events),
+        schools: [...new Set([...(out[i].schools||[]), ...(item.schools||[])])]};
+    } else out[i] = {...out[i], ...item};
+  });
+  return out;
+}
+
+function loadJSON() {
+  if (!pendingJSON) return;
+  const mode = document.querySelector('input[name="load-mode"]:checked').value;
+  const d = pendingJSON;
+  if (mode === 'replace') {
+    if (!confirm('Se va a sustituir toda la agenda actual por la del JSON. ¿Seguir?')) return;
+    if (d.programs) programs = d.programs;
+    meetings = d.meetings; otherEvents = d.otherEvents;
+  } else {
+    if (d.programs) programs = mergeById(programs, d.programs);
+    meetings = mergeById(meetings, d.meetings);
+    otherEvents = mergeById(otherEvents, d.otherEvents);
+  }
+  programs.forEach((p,i) => {
+    if (!p.schools) p.schools = p.school ? [p.school] : [];
+    delete p.school;
+    if (!p.events) p.events = [];
+    if (p.colorIdx === undefined) p.colorIdx = i % COLORS.length;
+  });
+  save(); saveMeetings(); saveOtherEvents();
+  document.getElementById('json-text').value = '';
+  document.getElementById('json-preview').innerHTML = '<div class="json-ok"><b>Datos cargados.</b> Ya puedes verlos en Panel y Agenda.</div>';
+  pendingJSON = null; document.getElementById('json-load-btn').disabled = true;
 }
 
 // --- INIT ---
